@@ -3,65 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analizador Sinuano 2026 — BD & Generador</title>
+  <title>Analizador Sinuano 2026 — Reglas + Pirámide Invertida</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-alt: #0b1220;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --ok: #10b981;
-      --warn: #ef4444;
-      --border: #334155;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f3d91;
+      --accent-hover: #0a2b66;
+      --gold: #b45309;
+      --purple: #6d28d9;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --warn: #dc2626;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    h1 { margin: 0; font-size: 1.35rem; color: var(--accent); }
-    .badge { background: var(--card); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; color: var(--ok); font-weight: 600; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    h2 { margin: 0 0 12px; font-size: 1.05rem; }
-    label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 4px; }
+    .container { max-width: 1160px; margin: 0 auto; display: grid; gap: 16px; }
+    header {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; box-shadow: var(--shadow);
+    }
+    h1 { margin: 0; font-size: 1.35rem; color: var(--accent); letter-spacing: -0.3px; }
+    .badge {
+      background: var(--ok-bg); border: 1px solid #a7f3d0; padding: 5px 12px;
+      border-radius: 999px; font-size: 0.82rem; color: var(--ok); font-weight: 700;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    h2 {
+      margin: 0 0 14px; font-size: 1.05rem; color: var(--text);
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
+    }
+    label { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card-alt); color: var(--text); font-size: 0.92rem;
+      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #ffffff; color: var(--text); font-size: 0.92rem; transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 61, 145, 0.1);
     }
     .row { display: flex; gap: 10px; margin-bottom: 10px; }
     .row > div { flex: 1; }
     button {
-      background: var(--accent); color: #0f172a; font-weight: 700; border: none;
-      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+      background: var(--accent); color: #ffffff; font-weight: 700; border: none;
+      padding: 10px 15px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+      transition: background 0.15s, transform 0.05s;
     }
     button:hover { background: var(--accent-hover); }
-    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    button.secondary:hover { background: var(--border); }
+    button:active { transform: translateY(1px); }
+    button.purple { background: var(--purple); color: #ffffff; }
+    button.purple:hover { background: #5b21b6; }
+    button.secondary { background: #ffffff; color: var(--text); border: 1px solid #cbd5e1; }
+    button.secondary:hover { background: var(--card-alt); }
     .switches { display: grid; gap: 7px; margin: 12px 0; }
     .switch-item {
       display: flex; align-items: center; justify-content: space-between;
       background: var(--card-alt); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.88rem; font-weight: 500; cursor: pointer;
     }
-    .switch-item input { width: auto; accent-color: var(--accent); transform: scale(1.15); }
-    .results-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .switch-item input { width: auto; accent-color: var(--accent); transform: scale(1.15); cursor: pointer; }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 14px; }
     .num-card {
-      background: var(--card-alt); border: 1px solid var(--accent); border-radius: 10px;
-      padding: 12px; text-align: center;
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-top: 4px solid var(--accent);
+      border-radius: 10px; padding: 11px; text-align: center; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .num-big { font-size: 1.7rem; font-weight: 800; letter-spacing: 3px; color: var(--accent); }
-    .num-tag { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+    .num-card.pyr { border-top-color: var(--purple); }
+    .num-big { font-size: 1.65rem; font-weight: 800; letter-spacing: 3px; color: var(--accent); }
+    .num-card.pyr .num-big { color: var(--purple); }
+    .num-tag { font-size: 0.72rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .pyramid-box {
+      background: var(--card-alt); border: 1px dashed #cbd5e1; border-radius: 10px;
+      padding: 14px; margin-top: 12px; text-align: center; font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 1.05rem; line-height: 1.6; letter-spacing: 6px; color: var(--text); font-weight: 700;
+      overflow-x: auto;
+    }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
-    .stat-box { background: var(--card-alt); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-    .stat-val { font-size: 1.35rem; font-weight: 700; margin: 4px 0; }
+    .stat-box { background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-val { font-size: 1.4rem; font-weight: 800; margin: 4px 0; color: var(--accent); }
     .stat-sub { font-size: 0.78rem; color: var(--muted); }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
-    th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-weight: 600; }
-    .scroll-table { max-height: 260px; overflow-y: auto; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--card-alt); color: var(--muted); font-weight: 700; position: sticky; top: 0; }
+    tr:hover td { background: #f8fafc; }
+    .scroll-table { max-height: 250px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
   </style>
 </head>
 <body>
@@ -72,9 +106,9 @@
   </header>
 
   <div class="grid-2">
-    <!-- GENERADOR DE 5 POSIBILIDADES -->
+    <!-- BLOQUE A: GENERADOR DE 10 POSIBILIDADES POR REGLAS -->
     <section class="card">
-      <h2>Generador de 5 Posibilidades</h2>
+      <h2>1. Generador por Reglas (10 Posibilidades)</h2>
       <div class="row">
         <div>
           <label for="ultimoSorteo">Último sorteo ganador (4 cifras)</label>
@@ -96,318 +130,4 @@
           <input type="checkbox" id="chkRegla9" checked />
         </label>
         <label class="switch-item">
-          <span>Regla del 4 (si termina en 4, repetir dígito o doble)</span>
-          <input type="checkbox" id="chkRegla4" checked />
-        </label>
-        <label class="switch-item">
-          <span>Incluir Dobles (44, 77, 99 u otros pares)</span>
-          <input type="checkbox" id="chkDobles" checked />
-        </label>
-        <label class="switch-item">
-          <span>Aplicar Espejos (0↔5, 1↔6, 2↔7, 3↔8, 4↔9)</span>
-          <input type="checkbox" id="chkEspejos" checked />
-        </label>
-        <label class="switch-item">
-          <span>Evitar tres cifras iguales (ej. 4449)</span>
-          <input type="checkbox" id="chkSinTriples" checked />
-        </label>
-      </div>
-
-      <button onclick="generarCinco()">Generar 5 Posibilidades</button>
-      <div class="results-5" id="contenedor5"></div>
-    </section>
-
-    <!-- GESTOR DE BASE DE DATOS 2026 -->
-    <section class="card">
-      <h2>Base de Datos 2026 (Importador Inteligente)</h2>
-      <div class="row">
-        <div>
-          <label>Fecha (2026)</label>
-          <input type="date" id="fechaInput" value="2026-12-24" />
-        </div>
-        <div>
-          <label>Sorteo</label>
-          <select id="turnoInput">
-            <option value="Día">Día</option>
-            <option value="Noche">Noche</option>
-          </select>
-        </div>
-        <div>
-          <label>Número</label>
-          <input type="text" id="numeroInput" maxlength="4" placeholder="0000" />
-        </div>
-      </div>
-      <div class="row">
-        <button onclick="agregarSorteo()">Guardar Sorteo</button>
-        <button class="secondary" onclick="exportarCSV()">Descargar CSV</button>
-        <button class="secondary" onclick="exportarJSON()">Respaldo JSON</button>
-      </div>
-
-      <label style="margin-top:8px;">Pega aquí resultados copiados directamente de páginas de loterías (detecta fecha, Día/Noche y 4 cifras):</label>
-      <textarea id="loteInput" rows="4" placeholder="Ejemplos aceptados:&#10;2026-01-05, Noche, 4299&#10;15/03/2026 Sinuano Día 8450&#10;20/08/2026 Sinuano Noche: 0985"></textarea>
-      <div class="row" style="margin-top:8px;">
-        <button onclick="importarTextoInteligente()">Extraer y Anexar a BD</button>
-        <button class="secondary" onclick="borrarTodo()" style="color:#ef4444;">Vaciar BD</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- LABORATORIO ESTADÍSTICO -->
-  <section class="card">
-    <h2>Análisis Estadístico Real (Datos 2026 vs. Azar Puro)</h2>
-    <div class="stat-grid" id="statsGrid"></div>
-
-    <div class="scroll-table" style="margin-top:14px;">
-      <table>
-        <thead>
-          <tr>
-            <th>Fecha</th>
-            <th>Turno</th>
-            <th>Número</th>
-            <th>Rango</th>
-            <th>Dobles</th>
-            <th>Comportamiento tras 9 / 4</th>
-          </tr>
-        </thead>
-        <tbody id="tablaHistorial"></tbody>
-      </table>
-    </div>
-  </section>
-</div>
-
-<script>
-  const ESPEJOS = { '0':'5','5':'0','1':'6','6':'1','2':'7','7':'2','3':'8','8':'3','4':'9','9':'4' };
-  const STORAGE_KEY = 'sinuano_2026_bd_v2';
-  let historial = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-
-  function guardar() {
-    // Eliminar duplicados exactos de fecha + turno
-    const mapa = new Map();
-    for (const item of historial) {
-      mapa.set(`${item.fecha}_${item.turno}`, item);
-    }
-    historial = Array.from(mapa.values()).sort((a, b) =>
-      (a.fecha + (a.turno === 'Día' ? '1' : '2')).localeCompare(b.fecha + (b.turno === 'Día' ? '1' : '2'))
-    );
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(historial));
-    if (historial.length > 0 && !document.getElementById('ultimoSorteo').value) {
-      document.getElementById('ultimoSorteo').value = historial[historial.length - 1].numero;
-    }
-    render();
-  }
-
-  function esValido4(num) { return /^\d{4}$/.test(num); }
-
-  function tieneTriple(num) {
-    const c = {};
-    for (const d of num) c[d] = (c[d] || 0) + 1;
-    return Object.values(c).some(v => v >= 3);
-  }
-
-  function tieneDoble(num) {
-    const c = {};
-    for (const d of num) c[d] = (c[d] || 0) + 1;
-    return Object.values(c).some(v => v >= 2);
-  }
-
-  function agregarSorteo() {
-    const fecha = document.getElementById('fechaInput').value;
-    const turno = document.getElementById('turnoInput').value;
-    const numero = document.getElementById('numeroInput').value.trim();
-    if (!fecha || !esValido4(numero)) return alert('Ingresa fecha válida y número de 4 cifras.');
-    historial.push({ fecha, turno, numero });
-    document.getElementById('numeroInput').value = '';
-    document.getElementById('ultimoSorteo').value = numero;
-    guardar();
-  }
-
-  function normalizarFecha(linea) {
-    // Soporta YYYY-MM-DD o DD/MM/YYYY o DD-MM-YYYY
-    let m = linea.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-    if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
-    m = linea.match(/(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-    if (m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
-    return null;
-  }
-
-  function importarTextoInteligente() {
-    const texto = document.getElementById('loteInput').value;
-    const lineas = texto.split('\n');
-    let agregados = 0;
-
-    for (const linea of lineas) {
-      const fecha = normalizarFecha(linea);
-      if (!fecha) continue;
-
-      // Quitar la fecha para no confundir el año 2026 con un resultado de 4 cifras
-      const sinFecha = linea.replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}/g, ' ');
-      const matchNum = sinFecha.match(/\b(\d{4})\b/);
-      if (!matchNum) continue;
-
-      const numero = matchNum[1];
-      const turno = /noche/i.test(sinFecha) ? 'Noche' : 'Día';
-      historial.push({ fecha, turno, numero });
-      agregados++;
-    }
-
-    if (agregados > 0) {
-      document.getElementById('loteInput').value = '';
-      guardar();
-      alert(`Se procesaron ${agregados} registros y se actualizaron en la BD.`);
-    } else {
-      alert('No se encontraron líneas con fecha y número de 4 cifras. Verifica el texto pegado.');
-    }
-  }
-
-  function borrarTodo() {
-    if (confirm('¿Seguro que deseas vaciar la base de datos 2026?')) {
-      historial = [];
-      guardar();
-    }
-  }
-
-  function descargarArchivo(contenido, nombre, tipo) {
-    const blob = new Blob([contenido], { type: tipo });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = nombre;
-    a.click();
-  }
-
-  function exportarCSV() {
-    const csv = ['fecha,turno,numero', ...historial.map(r => `${r.fecha},${r.turno},${r.numero}`)].join('\n');
-    descargarArchivo(csv, 'sinuano_2026_bd.csv', 'text/csv');
-  }
-
-  function exportarJSON() {
-    descargarArchivo(JSON.stringify(historial, null, 2), 'sinuano_2026_bd.json', 'application/json');
-  }
-
-  function generarCinco() {
-    const base = document.getElementById('ultimoSorteo').value.trim();
-    if (!esValido4(base)) return alert('Ingresa primero el último número ganador de 4 cifras.');
-
-    const rango = document.getElementById('rangoFiltro').value;
-    const r9 = document.getElementById('chkRegla9').checked;
-    const r4 = document.getElementById('chkRegla4').checked;
-    const usarDobles = document.getElementById('chkDobles').checked;
-    const usarEspejos = document.getElementById('chkEspejos').checked;
-    const sinTriples = document.getElementById('chkSinTriples').checked;
-
-    const digitosBase = [...new Set(base.split(''))];
-    const espejosBase = digitosBase.map(d => ESPEJOS[d]);
-    const terminaEn = base[3];
-
-    const candidatos = [];
-    let intentos = 0;
-
-    while (candidatos.length < 5 && intentos < 30000) {
-      intentos++;
-      const n = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
-      const val = parseInt(n, 10);
-
-      if (rango === 'mayor' && val < 5000) continue;
-      if (rango === 'menor' && val >= 5000) continue;
-      if (sinTriples && tieneTriple(n)) continue;
-      if (candidatos.some(c => c.num === n)) continue;
-
-      const motivos = [];
-      const repiteBase = digitosBase.some(d => n.includes(d));
-      const tieneEspejo = espejosBase.some(e => n.includes(e));
-      const doble = tieneDoble(n);
-
-      if (r9 && terminaEn === '9') {
-        if (!repiteBase) continue;
-        motivos.push('Regla del 9');
-      }
-      if (r4 && terminaEn === '4') {
-        if (!repiteBase && !doble) continue;
-        motivos.push('Regla del 4');
-      }
-      if (usarDobles && doble) motivos.push('Doble');
-      if (usarEspejos && tieneEspejo) motivos.push('Espejo');
-
-      if (motivos.length === 0 && (usarDobles || usarEspejos)) continue;
-      if (motivos.length === 0) motivos.push('Filtro base');
-
-      candidatos.push({ num: n, tag: motivos.join(' + ') });
-    }
-
-    const cont = document.getElementById('contenedor5');
-    cont.innerHTML = candidatos.map((c, i) => `
-      <div class="num-card">
-        <div style="font-size:0.75rem;color:var(--muted);">Posibilidad #${i + 1}</div>
-        <div class="num-big">${c.num}</div>
-        <div class="num-tag">${c.tag}</div>
-      </div>
-    `).join('') || '<p style="color:var(--warn)">Sin coincidencias con filtros tan estrictos; desactiva una regla.</p>';
-  }
-
-  function render() {
-    document.getElementById('totalBadge').textContent = `BD 2026: ${historial.length} sorteos`;
-
-    let casos9 = 0, aciertos9 = 0;
-    let casos4 = 0, aciertos4 = 0;
-    let totalDobles = 0, mayores5000 = 0;
-
-    const filas = historial.map((item, idx) => {
-      if (parseInt(item.numero, 10) >= 5000) mayores5000++;
-      const doble = tieneDoble(item.numero);
-      if (doble) totalDobles++;
-
-      let nota = '—';
-      if (idx > 0) {
-        const prev = historial[idx - 1].numero;
-        const repite = prev.split('').some(d => item.numero.includes(d));
-        if (prev[3] === '9') {
-          casos9++;
-          if (repite) { aciertos9++; nota = 'Post-9: Repitió dígito'; }
-          else nota = 'Post-9: No repitió';
-        } else if (prev[3] === '4') {
-          casos4++;
-          if (repite || doble) { aciertos4++; nota = 'Post-4: Cumplió regla'; }
-          else nota = 'Post-4: No cumplió';
-        }
-      }
-
-      return `<tr>
-        <td>${item.fecha}</td>
-        <td>${item.turno}</td>
-        <td><strong>${item.numero}</strong></td>
-        <td>${parseInt(item.numero, 10) >= 5000 ? '≥ 5000' : '< 5000'}</td>
-        <td>${doble ? 'Sí' : 'No'}</td>
-        <td>${nota}</td>
-      </tr>`;
-    }).reverse();
-
-    document.getElementById('tablaHistorial').innerHTML = filas.join('');
-
-    const pct = (a, b) => b ? ((a / b) * 100).toFixed(1) + '%' : 'Sin datos';
-    document.getElementById('statsGrid').innerHTML = `
-      <div class="stat-box">
-        <div class="stat-sub">Regla del 9 (Post-cierre en 9)</div>
-        <div class="stat-val">${pct(aciertos9, casos9)}</div>
-        <div class="stat-sub">${aciertos9} de ${casos9} casos | Azar: ~76%</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-sub">Regla del 4 (Repetición o doble)</div>
-        <div class="stat-val">${pct(aciertos4, casos4)}</div>
-        <div class="stat-sub">${aciertos4} de ${casos4} casos | Azar: ~88%</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-sub">Frecuencia de Dobles</div>
-        <div class="stat-val">${pct(totalDobles, historial.length)}</div>
-        <div class="stat-sub">${totalDobles} de ${historial.length} | Azar: 49.6%</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-sub">Resultados ≥ 5000</div>
-        <div class="stat-val">${pct(mayores5000, historial.length)}</div>
-        <div class="stat-sub">${mayores5000} de ${historial.length} | Azar: 50.0%</div>
-      </div>
-    `;
-  }
-
-  render();
-</script>
-</body>
-</html>
+          <span>Regla del 4 (si termina en 4
