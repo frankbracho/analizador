@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analizador Sinuano 2026 — Reglas + Pirámide Invertida</title>
+  <title>Analizador Sinuano 2026 & Numerología Tarot (Firebase)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -14,247 +14,488 @@
       --accent: #0f3d91;
       --accent-hover: #0a2b66;
       --gold: #b45309;
+      --gold-bg: #fffbeb;
       --purple: #6d28d9;
       --ok: #047857;
       --ok-bg: #ecfdf5;
       --warn: #dc2626;
+      --warn-bg: #fef2f2;
       --border: #e2e8f0;
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 1160px; margin: 0 auto; display: grid; gap: 16px; }
+    .container { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
+
     header {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; gap: 10px; box-shadow: var(--shadow);
+      align-items: center; gap: 12px; box-shadow: var(--shadow);
     }
-    h1 { margin: 0; font-size: 1.35rem; color: var(--accent); letter-spacing: -0.3px; }
+    h1 { margin: 0; font-size: 1.25rem; color: var(--accent); letter-spacing: -0.3px; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--card-alt); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    }
+    .tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .badge {
       background: var(--ok-bg); border: 1px solid #a7f3d0; padding: 5px 12px;
-      border-radius: 999px; font-size: 0.82rem; color: var(--ok); font-weight: 700;
+      border-radius: 999px; font-size: 0.78rem; color: var(--ok); font-weight: 700;
     }
+    .badge.offline { background: var(--warn-bg); border-color: #fecaca; color: var(--warn); }
+
+    .tab-panel { display: none; gap: 16px; }
+    .tab-panel.active { display: grid; }
+
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 18px; box-shadow: var(--shadow);
     }
     h2 {
       margin: 0 0 14px; font-size: 1.05rem; color: var(--text);
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       border-bottom: 1px solid var(--border); padding-bottom: 8px;
     }
     label { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
     input, select, textarea {
       width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #cbd5e1;
-      background: #ffffff; color: var(--text); font-size: 0.92rem; transition: border-color 0.15s;
+      background: #ffffff; color: var(--text); font-size: 0.92rem;
     }
     input:focus, select:focus, textarea:focus {
       outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 61, 145, 0.1);
     }
-    .row { display: flex; gap: 10px; margin-bottom: 10px; }
-    .row > div { flex: 1; }
+    .row { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .row > div { flex: 1; min-width: 110px; }
     button {
       background: var(--accent); color: #ffffff; font-weight: 700; border: none;
       padding: 10px 15px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
-      transition: background 0.15s, transform 0.05s;
     }
     button:hover { background: var(--accent-hover); }
-    button:active { transform: translateY(1px); }
     button.purple { background: var(--purple); color: #ffffff; }
-    button.purple:hover { background: #5b21b6; }
+    button.gold { background: var(--gold); color: #ffffff; }
     button.secondary { background: #ffffff; color: var(--text); border: 1px solid #cbd5e1; }
     button.secondary:hover { background: var(--card-alt); }
+
     .switches { display: grid; gap: 7px; margin: 12px 0; }
     .switch-item {
       display: flex; align-items: center; justify-content: space-between;
       background: var(--card-alt); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
       font-size: 0.88rem; font-weight: 500; cursor: pointer;
     }
-    .switch-item input { width: auto; accent-color: var(--accent); transform: scale(1.15); cursor: pointer; }
+    .switch-item input { width: auto; accent-color: var(--accent); transform: scale(1.15); }
+
     .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 14px; }
     .num-card {
       background: #ffffff; border: 1.5px solid #cbd5e1; border-top: 4px solid var(--accent);
       border-radius: 10px; padding: 11px; text-align: center; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
     .num-card.pyr { border-top-color: var(--purple); }
-    .num-big { font-size: 1.65rem; font-weight: 800; letter-spacing: 3px; color: var(--accent); }
+    .num-card.tarot { border-top-color: var(--gold); background: var(--gold-bg); }
+    .num-big { font-size: 1.7rem; font-weight: 800; letter-spacing: 3px; color: var(--accent); }
     .num-card.pyr .num-big { color: var(--purple); }
-    .num-tag { font-size: 0.72rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .num-card.tarot .num-big { color: var(--gold); }
+    .num-tag { font-size: 0.74rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
     .pyramid-box {
       background: var(--card-alt); border: 1px dashed #cbd5e1; border-radius: 10px;
-      padding: 14px; margin-top: 12px; text-align: center; font-family: ui-monospace, SFMono-Regular, monospace;
-      font-size: 1.05rem; line-height: 1.6; letter-spacing: 6px; color: var(--text); font-weight: 700;
+      padding: 14px; margin-top: 12px; text-align: center; font-family: ui-monospace, monospace;
+      font-size: 1.02rem; line-height: 1.6; letter-spacing: 5px; color: var(--text); font-weight: 700;
       overflow-x: auto;
     }
     .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
     .stat-box { background: var(--card-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
     .stat-val { font-size: 1.4rem; font-weight: 800; margin: 4px 0; color: var(--accent); }
     .stat-sub { font-size: 0.78rem; color: var(--muted); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: var(--card-alt); color: var(--muted); font-weight: 700; position: sticky; top: 0; }
-    tr:hover td { background: #f8fafc; }
     .scroll-table { max-height: 250px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+
+    .pdf-sheet {
+      background: #ffffff; border: 2px solid var(--accent); border-radius: 14px;
+      padding: 24px; margin-top: 12px;
+    }
+    .pdf-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .arcano-pill {
+      display: inline-block; background: var(--gold-bg); border: 1px solid #fcd34d;
+      color: var(--gold); font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      header, #panelAnalizador, .no-print { display: none !important; }
+      #panelClientes { display: block !important; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .pdf-sheet { border: 2px solid #0f3d91; margin: 0; }
+    }
   </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>Analizador Sinuano 2026</h1>
-    <span class="badge" id="totalBadge">BD 2026: 0 sorteos</span>
+    <h1>Analizador Sinuano 2026 & Tarot</h1>
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="btnTabAnalizador" onclick="cambiarTab('analizador')">1. Laboratorio & Sinuano</button>
+      <button class="tab-btn" id="btnTabClientes" onclick="cambiarTab('clientes')">2. Clientes (Tarot & PDF)</button>
+    </div>
+    <div class="badges">
+      <span class="badge offline" id="fbStatusBadge">Firebase: Configura tus claves</span>
+      <span class="badge" id="totalBadge">BD 2026: 0 sorteos</span>
+    </div>
   </header>
 
-  <div class="grid-2">
-    <!-- BLOQUE A: GENERADOR DE 10 POSIBILIDADES POR REGLAS -->
-    <section class="card">
-      <h2>1. Generador por Reglas (10 Posibilidades)</h2>
-      <div class="row">
-        <div>
-          <label for="ultimoSorteo">Último sorteo ganador (4 cifras)</label>
-          <input type="text" id="ultimoSorteo" maxlength="4" placeholder="Ej: 7089" />
-        </div>
-        <div>
-          <label for="rangoFiltro">Rango numérico</label>
-          <select id="rangoFiltro">
-            <option value="mixto">Mixto (0000 - 9999)</option>
-            <option value="mayor">Mayores o iguales a 5000</option>
-            <option value="menor">Menores a 5000</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="switches">
-        <label class="switch-item">
-          <span>Regla del 9 (si termina en 9, repetir dígito)</span>
-          <input type="checkbox" id="chkRegla9" checked />
-        </label>
-        <label class="switch-item">
-          <span>Regla del 4 (si termina en 4, repetir dígito o doble)</span>
-          <input type="checkbox" id="chkRegla4" checked />
-        </label>
-        <label class="switch-item">
-          <span>Incluir Dobles (44, 77, 99 u otros pares)</span>
-          <input type="checkbox" id="chkDobles" checked />
-        </label>
-        <label class="switch-item">
-          <span>Aplicar Espejos (0↔5, 1↔6, 2↔7, 3↔8, 4↔9)</span>
-          <input type="checkbox" id="chkEspejos" checked />
-        </label>
-        <label class="switch-item">
-          <span>Evitar tres cifras iguales (ej. 4449)</span>
-          <input type="checkbox" id="chkSinTriples" checked />
-        </label>
-      </div>
-
-      <button onclick="generarDiez()">Generar 10 Posibilidades (Reglas)</button>
-      <div class="results-grid" id="contenedor10"></div>
-    </section>
-
-    <!-- BLOQUE B: PIRÁMIDE INVERTIDA DE LOTERÍA (5 POSIBILIDADES) -->
-    <section class="card">
-      <h2>2. Pirámide Invertida (5 Posibilidades)</h2>
-      <div class="row">
-        <div>
-          <label for="modoPiramide">Base de cálculo</label>
-          <select id="modoPiramide" onchange="actualizarSemillaPiramide()">
-            <option value="fecha">Fecha del sorteo (DDMMYYYY)</option>
-            <option value="fecha_sorteo">Fecha + Último Sorteo (DDMM + XXXX)</option>
-            <option value="sorteo">Solo Último Sorteo (4 cifras)</option>
-          </select>
-        </div>
-        <div>
-          <label for="fechaPiramide">Fecha objetivo</label>
-          <input type="date" id="fechaPiramide" value="2026-12-27" onchange="actualizarSemillaPiramide()" />
-        </div>
-      </div>
-      <div class="row">
-        <div>
-          <label for="semillaPiramide">Secuencia base (editable)</label>
-          <input type="text" id="semillaPiramide" maxlength="12" placeholder="27122026" />
-        </div>
-      </div>
-
-      <button class="purple" onclick="calcularPiramide()">Calcular Pirámide y 5 Números</button>
-
-      <div class="pyramid-box" id="visualPiramide">Pulsa el botón para construir la pirámide invertida</div>
-      <div class="results-grid" id="contenedorPiramide5"></div>
-    </section>
-  </div>
-
-  <!-- GESTOR DE BASE DE DATOS 2026 -->
-  <section class="card">
-    <h2>Base de Datos Histórica 2026 (Día y Noche)</h2>
+  <!-- ==================== PESTAÑA 1: LABORATORIO SINUANO ==================== -->
+  <div id="panelAnalizador" class="tab-panel active">
     <div class="grid-2">
-      <div>
+      <!-- GENERADOR DE 10 POSIBILIDADES -->
+      <section class="card">
+        <h2>Generador por Reglas (10 Posibilidades)</h2>
         <div class="row">
           <div>
-            <label>Fecha (2026)</label>
-            <input type="date" id="fechaInput" value="2026-12-27" />
+            <label for="ultimoSorteo">Último sorteo ganador (4 cifras)</label>
+            <input type="text" id="ultimoSorteo" maxlength="4" placeholder="Ej: 7089" />
           </div>
           <div>
-            <label>Sorteo</label>
-            <select id="turnoInput">
-              <option value="Día">Día</option>
-              <option value="Noche">Noche</option>
+            <label for="rangoFiltro">Rango numérico</label>
+            <select id="rangoFiltro">
+              <option value="mixto">Mixto (0000 - 9999)</option>
+              <option value="mayor">Mayores o iguales a 5000</option>
+              <option value="menor">Menores a 5000</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="switches">
+          <label class="switch-item">
+            <span>Regla del 9 (si termina en 9, repetir dígito)</span>
+            <input type="checkbox" id="chkRegla9" checked />
+          </label>
+          <label class="switch-item">
+            <span>Regla del 4 (si termina en 4, repetir dígito o doble)</span>
+            <input type="checkbox" id="chkRegla4" checked />
+          </label>
+          <label class="switch-item">
+            <span>Incluir Dobles (44, 77, 99 u otros pares)</span>
+            <input type="checkbox" id="chkDobles" checked />
+          </label>
+          <label class="switch-item">
+            <span>Aplicar Espejos (0↔5, 1↔6, 2↔7, 3↔8, 4↔9)</span>
+            <input type="checkbox" id="chkEspejos" checked />
+          </label>
+          <label class="switch-item">
+            <span>Evitar tres cifras iguales (ej. 4449)</span>
+            <input type="checkbox" id="chkSinTriples" checked />
+          </label>
+        </div>
+
+        <button onclick="generarDiez()">Generar 10 Posibilidades (Reglas)</button>
+        <div class="results-grid" id="contenedor10"></div>
+      </section>
+
+      <!-- PIRÁMIDE INVERTIDA -->
+      <section class="card">
+        <h2>Pirámide Invertida (5 Posibilidades)</h2>
+        <div class="row">
+          <div>
+            <label for="modoPiramide">Base de cálculo</label>
+            <select id="modoPiramide" onchange="actualizarSemillaPiramide()">
+              <option value="fecha">Fecha del sorteo (DDMMYYYY)</option>
+              <option value="fecha_sorteo">Fecha + Último Sorteo (DDMM + XXXX)</option>
+              <option value="sorteo">Solo Último Sorteo (4 cifras)</option>
             </select>
           </div>
           <div>
-            <label>Número</label>
-            <input type="text" id="numeroInput" maxlength="4" placeholder="0000" />
+            <label for="fechaPiramide">Fecha objetivo</label>
+            <input type="date" id="fechaPiramide" value="2026-12-28" onchange="actualizarSemillaPiramide()" />
           </div>
         </div>
         <div class="row">
-          <button onclick="agregarSorteo()">Guardar Sorteo</button>
-          <button class="secondary" onclick="exportarCSV()">Descargar CSV</button>
-          <button class="secondary" onclick="exportarJSON()">Respaldo JSON</button>
+          <div>
+            <label for="semillaPiramide">Secuencia base (editable)</label>
+            <input type="text" id="semillaPiramide" maxlength="12" placeholder="28122026" />
+          </div>
+        </div>
+
+        <button class="purple" onclick="calcularPiramide()">Calcular Pirámide y 5 Números</button>
+        <div class="pyramid-box" id="visualPiramide">Pulsa el botón para construir la pirámide invertida</div>
+        <div class="results-grid" id="contenedorPiramide5"></div>
+      </section>
+    </div>
+
+    <!-- GESTOR DE BASE DE DATOS 2026 (FIREBASE + LOCAL) -->
+    <section class="card">
+      <h2>
+        <span>Base de Datos Histórica 2026 (Firebase Cloud)</span>
+        <button class="secondary" style="padding:5px 10px;font-size:0.78rem;" onclick="migrarLocalAFirebase()">Subir datos locales a Firebase</button>
+      </h2>
+      <div class="grid-2">
+        <div>
+          <div class="row">
+            <div>
+              <label>Fecha (2026)</label>
+              <input type="date" id="fechaInput" value="2026-12-28" />
+            </div>
+            <div>
+              <label>Sorteo</label>
+              <select id="turnoInput">
+                <option value="Día">Día</option>
+                <option value="Noche">Noche</option>
+              </select>
+            </div>
+            <div>
+              <label>Número</label>
+              <input type="text" id="numeroInput" maxlength="4" placeholder="0000" />
+            </div>
+          </div>
+          <div class="row">
+            <button onclick="agregarSorteo()">Guardar en Firebase</button>
+            <button class="secondary" onclick="exportarCSV()">Descargar CSV</button>
+            <button class="secondary" onclick="exportarJSON()">Respaldo JSON</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Importar texto copiado de páginas web (detecta fecha, Día/Noche y 4 cifras):</label>
+          <textarea id="loteInput" rows="2" placeholder="2026-12-28, Día, 4299&#10;28/12/2026 Sinuano Noche 8450"></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button onclick="importarTextoInteligente()">Extraer y Subir a Firebase</button>
+            <button class="secondary" onclick="borrarTodo()" style="color:var(--warn);border-color:#fecaca;">Vaciar BD</button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div>
-        <label>Importar texto copiado de páginas web (detecta fecha, Día/Noche y 4 cifras):</label>
-        <textarea id="loteInput" rows="2" placeholder="2026-01-05, Noche, 4299&#10;15/03/2026 Sinuano Día 8450"></textarea>
-        <div class="row" style="margin-top:8px;">
-          <button onclick="importarTextoInteligente()">Extraer y Anexar a BD</button>
-          <button class="secondary" onclick="borrarTodo()" style="color:var(--warn);border-color:#fecaca;">Vaciar BD</button>
+    <!-- VALIDACIÓN ESTADÍSTICA -->
+    <section class="card">
+      <h2>Validación Estadística (Datos Reales 2026 vs. Azar)</h2>
+      <div class="stat-grid" id="statsGrid"></div>
+      <div class="scroll-table" style="margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Turno</th>
+              <th>Número</th>
+              <th>Rango</th>
+              <th>Dobles</th>
+              <th>Comportamiento tras 9 / 4</th>
+            </tr>
+          </thead>
+          <tbody id="tablaHistorial"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PESTAÑA 2: CLIENTES (NUMEROLOGÍA TAROT + PDF) ==================== -->
+  <div id="panelClientes" class="tab-panel">
+    <section class="card no-print">
+      <h2>Estudio Personalizado para Cliente (3 Números + Reporte PDF)</h2>
+      <div class="grid-2">
+        <div>
+          <div class="row">
+            <div>
+              <label>Nombre completo del cliente</label>
+              <input type="text" id="cliNombre" placeholder="Ej: María Fernanda Gómez" />
+            </div>
+            <div>
+              <label>Fecha de nacimiento</label>
+              <input type="date" id="cliNacimiento" value="1992-07-14" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Fecha para jugar</label>
+              <input type="date" id="cliFechaJuego" value="2026-12-28" />
+            </div>
+            <div>
+              <label>Lotería sugerida</label>
+              <input type="text" id="cliLoteriaDestino" value="Sinuano Día y Noche" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label>Últimos 3 sorteos de 3 loterías de referencia (para el Número #2 por Reglas):</label>
+          <div class="row">
+            <div>
+              <input type="text" id="lot1Name" value="Sinuano Día" style="margin-bottom:4px;font-size:0.8rem;" />
+              <input type="text" id="lot1Num" maxlength="4" placeholder="Ej: 7089" />
+            </div>
+            <div>
+              <input type="text" id="lot2Name" value="Sinuano Noche" style="margin-bottom:4px;font-size:0.8rem;" />
+              <input type="text" id="lot2Num" maxlength="4" placeholder="Ej: 4294" />
+            </div>
+            <div>
+              <input type="text" id="lot3Name" value="Caribeña / Otra" style="margin-bottom:4px;font-size:0.8rem;" />
+              <input type="text" id="lot3Num" maxlength="4" placeholder="Ej: 8450" />
+            </div>
+          </div>
+          <div class="row">
+            <button class="gold" onclick="generarEstudioCliente()">Generar 3 Números y Guardar en Firebase</button>
+            <button onclick="window.print()">Guardar / Imprimir PDF</button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- LABORATORIO ESTADÍSTICO -->
-  <section class="card">
-    <h2>Validación Estadística (Datos Reales 2026 vs. Azar)</h2>
-    <div class="stat-grid" id="statsGrid"></div>
+    <!-- FICHA PDF DEL CLIENTE -->
+    <section class="card" id="fichaClienteWrapper" style="display:none;">
+      <div class="pdf-sheet" id="fichaClientePDF">
+        <div class="pdf-header">
+          <div>
+            <div style="font-size:0.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Estudio de Numerología Aplicada & Tarot</div>
+            <h2 style="border:none;margin:4px 0;padding:0;font-size:1.35rem;color:var(--accent);" id="pdfNombre">Cliente</h2>
+            <div style="font-size:0.85rem;color:var(--muted);" id="pdfSubdatos">Nacimiento: — | Fecha de juego: —</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="arcano-pill" id="pdfArcanoBadge">Arcano Regente</span>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;" id="pdfSenderoTxt">Sendero de Vida: —</div>
+          </div>
+        </div>
 
-    <div class="scroll-table" style="margin-top:14px;">
-      <table>
-        <thead>
-          <tr>
-            <th>Fecha</th>
-            <th>Turno</th>
-            <th>Número</th>
-            <th>Rango</th>
-            <th>Dobles</th>
-            <th>Comportamiento tras 9 / 4</th>
-          </tr>
-        </thead>
-        <tbody id="tablaHistorial"></tbody>
-      </table>
-    </div>
-  </section>
+        <p style="font-size:0.9rem;color:var(--text);line-height:1.5;margin-bottom:16px;" id="pdfLecturaTarot"></p>
+
+        <div class="grid-3" id="pdfTresNumeros"></div>
+
+        <div style="margin-top:18px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);">
+          <span id="pdfRefLoterias">Base multi-lotería: —</span>
+          <span>Sugerencia: Jugar directo y combinado (4 cifras)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIAL DE CLIENTES GUARDADOS -->
+    <section class="card no-print">
+      <h2>Historial de Clientes en Firebase <button class="secondary" style="padding:5px 10px;font-size:0.78rem;" onclick="exportarClientesCSV()">Exportar Clientes CSV</button></h2>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha Consulta</th>
+              <th>Cliente</th>
+              <th>Nacimiento</th>
+              <th>Arcano</th>
+              <th>#1 Pirámide</th>
+              <th>#2 Reglas 3 Lot.</th>
+              <th>#3 Tarot</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaClientes"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 </div>
 
-<script>
-  const ESPEJOS = { '0':'5','5':'0','1':'6','6':'1','2':'7','7':'2','3':'8','8':'3','4':'9','9':'4' };
-  const STORAGE_KEY = 'sinuano_2026_bd_v3';
-  let historial = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+  import {
+    getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot, writeBatch
+  } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
-  function guardar() {
-    const mapa = new Map();
-    for (const item of historial) {
-      mapa.set(`${item.fecha}_${item.turno}`, item);
+  // ==================== PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE ====================
+  const FIREBASE_CONFIG = {
+    apiKey: "TU_API_KEY",
+    authDomain: "TU_PROYECTO.firebaseapp.com",
+    projectId: "TU_PROYECTO_ID",
+    storageBucket: "TU_PROYECTO.appspot.com",
+    messagingSenderId: "TU_SENDER_ID",
+    appId: "TU_APP_ID"
+  };
+
+  let db = null;
+  let firebaseActivo = false;
+  const COL_SORTEOS = "sinuano_sorteos_2026";
+  const COL_CLIENTES = "sinuano_clientes_tarot";
+
+  const ESPEJOS = { '0':'5','5':'0','1':'6','6':'1','2':'7','7':'2','3':'8','8':'3','4':'9','9':'4' };
+  const ARCANOS_TAROT = {
+    1: { nombre: 'I. El Mago', clave: 'Iniciativa, enfoque y apertura de caminos nuevos.' },
+    2: { nombre: 'II. La Sacerdotisa', clave: 'Intuición profunda, ciclos ocultos y sabiduría interior.' },
+    3: { nombre: 'III. La Emperatriz', clave: 'Abundancia, expansión material y creatividad fértil.' },
+    4: { nombre: 'IV. El Emperador', clave: 'Estructura, estabilidad numérica y concreción firme.' },
+    5: { nombre: 'V. El Sumo Sacerdote', clave: 'Orden, consejo oportuno y alineación espiritual.' },
+    6: { nombre: 'VI. Los Enamorados', clave: 'Elección acertada, armonía y dualidad favorable.' },
+    7: { nombre: 'VII. El Carro', clave: 'Avance rápido, triunfo y movimiento decidido.' },
+    8: { nombre: 'VIII. La Justicia', clave: 'Equilibrio exacto, retorno justo y claridad.' },
+    9: { nombre: 'IX. El Ermitaño', clave: 'Prudencia, cierre de ciclo y luz propia.' },
+    10: { nombre: 'X. La Rueda de la Fortuna', clave: 'Giro favorable del destino, ciclos que se activan.' },
+    11: { nombre: 'XI. La Fuerza (Maestro 11)', clave: 'Dominio interior, magnetismo alto y vibración maestra.' },
+    12: { nombre: 'XII. El Colgado', clave: 'Cambio de perspectiva, inversión de espejos y pausa.' },
+    13: { nombre: 'XIII. La Transformación', clave: 'Renovación total, cierre de lo viejo y renacer.' },
+    14: { nombre: 'XIV. La Templanza', clave: 'Flujo armónico, mezcla equilibrada de energías.' },
+    15: { nombre: 'XV. El Diablo', clave: 'Fuerza magnética terrenal, ambición y atracción.' },
+    16: { nombre: 'XVI. La Torre', clave: 'Ruptura súbita de rachas y sorpresa inesperada.' },
+    17: { nombre: 'XVII. La Estrella', clave: 'Esperanza luminosa, guía astral y buena fortuna.' },
+    18: { nombre: 'XVIII. La Luna', clave: 'Reflejos, sueños reveladores y números espejo.' },
+    19: { nombre: 'XIX. El Sol', clave: 'Claridad total, éxito visible y vitalidad plena.' },
+    20: { nombre: 'XX. El Juicio', clave: 'Llamado oportuno, despertar y renovación.' },
+    21: { nombre: 'XXI. El Mundo', clave: 'Realización completa, cierre exitoso y plenitud.' },
+    22: { nombre: '0 / XXII. El Loco (Maestro 22)', clave: 'Salto de fe, libertad absoluta y potencial ilimitado.' }
+  };
+
+  const STORAGE_KEY = 'sinuano_2026_bd_v3';
+  const CLIENTES_KEY = 'sinuano_clientes_tarot_v1';
+  let historial = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  let clientes = JSON.parse(localStorage.getItem(CLIENTES_KEY) || '[]');
+
+  function actualizarBadgeFirebase(conectado, texto) {
+    const el = document.getElementById('fbStatusBadge');
+    el.textContent = texto;
+    el.classList.toggle('offline', !conectado);
+  }
+
+  function iniciarFirebase() {
+    if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey === "TU_API_KEY") {
+      actualizarBadgeFirebase(false, "Firebase: Pendiente pegar claves");
+      return;
     }
+    try {
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = getFirestore(app);
+      firebaseActivo = true;
+      actualizarBadgeFirebase(true, "Firebase: Conectado en tiempo real");
+
+      onSnapshot(collection(db, COL_SORTEOS), (snap) => {
+        const remotos = [];
+        snap.forEach(d => remotos.push(d.data()));
+        if (remotos.length > 0) {
+          historial = remotos;
+          ordenarYCachearSorteos();
+        }
+      }, (err) => {
+        console.error(err);
+        actualizarBadgeFirebase(false, "Firebase: Error de permisos/red");
+      });
+
+      onSnapshot(collection(db, COL_CLIENTES), (snap) => {
+        const remotos = [];
+        snap.forEach(d => remotos.push(d.data()));
+        if (remotos.length > 0) {
+          clientes = remotos.sort((a, b) => (b.id || 0) - (a.id || 0));
+          localStorage.setItem(CLIENTES_KEY, JSON.stringify(clientes));
+          renderClientes();
+        }
+      });
+    } catch (e) {
+      console.error(e);
+      actualizarBadgeFirebase(false, "Firebase: Error de inicialización");
+    }
+  }
+
+  function ordenarYCachearSorteos() {
+    const mapa = new Map();
+    for (const item of historial) mapa.set(`${item.fecha}_${item.turno}`, item);
     historial = Array.from(mapa.values()).sort((a, b) =>
       (a.fecha + (a.turno === 'Día' ? '1' : '2')).localeCompare(b.fecha + (b.turno === 'Día' ? '1' : '2'))
     );
@@ -265,31 +506,62 @@
     render();
   }
 
-  function esValido4(num) { return /^\d{4}$/.test(num); }
+  window.migrarLocalAFirebase = async function () {
+    if (!firebaseActivo) return alert("Primero pega tus credenciales reales en FIREBASE_CONFIG dentro del código.");
+    const batch = writeBatch(db);
+    for (const s of historial) {
+      batch.set(doc(db, COL_SORTEOS, `${s.fecha}_${s.turno}`), s);
+    }
+    for (const c of clientes) {
+      batch.set(doc(db, COL_CLIENTES, String(c.id)), c);
+    }
+    await batch.commit();
+    alert(`Sincronización completa: ${historial.length} sorteos y ${clientes.length} clientes subidos a Firebase.`);
+  };
 
+  window.cambiarTab = function (tab) {
+    document.getElementById('panelAnalizador').classList.toggle('active', tab === 'analizador');
+    document.getElementById('panelClientes').classList.toggle('active', tab === 'clientes');
+    document.getElementById('btnTabAnalizador').classList.toggle('active', tab === 'analizador');
+    document.getElementById('btnTabClientes').classList.toggle('active', tab === 'clientes');
+    if (tab === 'clientes' && historial.length > 0) {
+      const ult = historial[historial.length - 1].numero;
+      if (!document.getElementById('lot1Num').value) document.getElementById('lot1Num').value = ult;
+      if (historial.length > 1 && !document.getElementById('lot2Num').value) {
+        document.getElementById('lot2Num').value = historial[historial.length - 2].numero;
+      }
+    }
+  };
+
+  function esValido4(num) { return /^\d{4}$/.test(num); }
   function tieneTriple(num) {
     const c = {};
     for (const d of num) c[d] = (c[d] || 0) + 1;
     return Object.values(c).some(v => v >= 3);
   }
-
   function tieneDoble(num) {
     const c = {};
     for (const d of num) c[d] = (c[d] || 0) + 1;
     return Object.values(c).some(v => v >= 2);
   }
 
-  function agregarSorteo() {
+  window.agregarSorteo = async function () {
     const fecha = document.getElementById('fechaInput').value;
     const turno = document.getElementById('turnoInput').value;
     const numero = document.getElementById('numeroInput').value.trim();
     if (!fecha || !esValido4(numero)) return alert('Ingresa fecha válida y número de 4 cifras.');
-    historial.push({ fecha, turno, numero });
+
+    const registro = { fecha, turno, numero };
+    historial.push(registro);
     document.getElementById('numeroInput').value = '';
     document.getElementById('ultimoSorteo').value = numero;
     actualizarSemillaPiramide();
-    guardar();
-  }
+    ordenarYCachearSorteos();
+
+    if (firebaseActivo) {
+      await setDoc(doc(db, COL_SORTEOS, `${fecha}_${turno}`), registro);
+    }
+  };
 
   function normalizarFecha(linea) {
     let m = linea.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
@@ -299,39 +571,46 @@
     return null;
   }
 
-  function importarTextoInteligente() {
+  window.importarTextoInteligente = async function () {
     const texto = document.getElementById('loteInput').value;
     const lineas = texto.split('\n');
-    let agregados = 0;
-
+    const nuevos = [];
     for (const linea of lineas) {
       const fecha = normalizarFecha(linea);
       if (!fecha) continue;
       const sinFecha = linea.replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[-/]\d{1,2}[-/]\d{4}/g, ' ');
       const matchNum = sinFecha.match(/\b(\d{4})\b/);
       if (!matchNum) continue;
-
       const numero = matchNum[1];
       const turno = /noche/i.test(sinFecha) ? 'Noche' : 'Día';
-      historial.push({ fecha, turno, numero });
-      agregados++;
+      nuevos.push({ fecha, turno, numero });
     }
-
-    if (agregados > 0) {
+    if (nuevos.length > 0) {
+      historial.push(...nuevos);
       document.getElementById('loteInput').value = '';
-      guardar();
-      alert(`Se procesaron ${agregados} registros y se actualizaron en la BD.`);
+      ordenarYCachearSorteos();
+      if (firebaseActivo) {
+        const batch = writeBatch(db);
+        nuevos.forEach(r => batch.set(doc(db, COL_SORTEOS, `${r.fecha}_${r.turno}`), r));
+        await batch.commit();
+      }
+      alert(`Se procesaron ${nuevos.length} registros${firebaseActivo ? ' y se subieron a Firebase' : ''}.`);
     } else {
       alert('No se encontraron líneas con fecha y número de 4 cifras.');
     }
-  }
+  };
 
-  function borrarTodo() {
-    if (confirm('¿Seguro que deseas vaciar la base de datos 2026?')) {
-      historial = [];
-      guardar();
+  window.borrarTodo = async function () {
+    if (!confirm('¿Seguro que deseas vaciar la base de datos 2026?')) return;
+    historial = [];
+    ordenarYCachearSorteos();
+    if (firebaseActivo) {
+      const snap = await getDocs(collection(db, COL_SORTEOS));
+      const batch = writeBatch(db);
+      snap.forEach(d => batch.delete(d.ref));
+      await batch.commit();
     }
-  }
+  };
 
   function descargarArchivo(contenido, nombre, tipo) {
     const blob = new Blob([contenido], { type: tipo });
@@ -341,16 +620,16 @@
     a.click();
   }
 
-  function exportarCSV() {
+  window.exportarCSV = function () {
     const csv = ['fecha,turno,numero', ...historial.map(r => `${r.fecha},${r.turno},${r.numero}`)].join('\n');
     descargarArchivo(csv, 'sinuano_2026_bd.csv', 'text/csv');
-  }
+  };
 
-  function exportarJSON() {
+  window.exportarJSON = function () {
     descargarArchivo(JSON.stringify(historial, null, 2), 'sinuano_2026_bd.json', 'application/json');
-  }
+  };
 
-  function generarDiez() {
+  window.generarDiez = function () {
     const base = document.getElementById('ultimoSorteo').value.trim();
     if (!esValido4(base)) return alert('Ingresa primero el último número ganador de 4 cifras.');
 
@@ -367,12 +646,10 @@
 
     const candidatos = [];
     let intentos = 0;
-
     while (candidatos.length < 10 && intentos < 50000) {
       intentos++;
       const n = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
       const val = parseInt(n, 10);
-
       if (rango === 'mayor' && val < 5000) continue;
       if (rango === 'menor' && val >= 5000) continue;
       if (sinTriples && tieneTriple(n)) continue;
@@ -383,20 +660,13 @@
       const tieneEspejo = espejosBase.some(e => n.includes(e));
       const doble = tieneDoble(n);
 
-      if (r9 && terminaEn === '9') {
-        if (!repiteBase) continue;
-        motivos.push('Regla 9');
-      }
-      if (r4 && terminaEn === '4') {
-        if (!repiteBase && !doble) continue;
-        motivos.push('Regla 4');
-      }
+      if (r9 && terminaEn === '9') { if (!repiteBase) continue; motivos.push('Regla 9'); }
+      if (r4 && terminaEn === '4') { if (!repiteBase && !doble) continue; motivos.push('Regla 4'); }
       if (usarDobles && doble) motivos.push('Doble');
       if (usarEspejos && tieneEspejo) motivos.push('Espejo');
 
       if (motivos.length === 0 && (usarDobles || usarEspejos)) continue;
       if (motivos.length === 0) motivos.push('Filtro base');
-
       candidatos.push({ num: n, tag: motivos.join(' + ') });
     }
 
@@ -407,27 +677,10 @@
         <div class="num-tag">${c.tag}</div>
       </div>
     `).join('') || '<p style="color:var(--warn)">Sin suficientes coincidencias; flexibiliza una regla.</p>';
-  }
+  };
 
-  function actualizarSemillaPiramide() {
-    const modo = document.getElementById('modoPiramide').value;
-    const fecha = document.getElementById('fechaPiramide').value;
-    const sorteo = document.getElementById('ultimoSorteo').value.trim();
-    const [yyyy, mm, dd] = fecha ? fecha.split('-') : ['2026', '12', '27'];
-
-    let semilla = '';
-    if (modo === 'fecha') semilla = `${dd}${mm}${yyyy}`;
-    else if (modo === 'fecha_sorteo') semilla = `${dd}${mm}${esValido4(sorteo) ? sorteo : '0000'}`;
-    else semilla = esValido4(sorteo) ? sorteo : '7089';
-
-    document.getElementById('semillaPiramide').value = semilla;
-  }
-
-  function calcularPiramide() {
-    const raw = document.getElementById('semillaPiramide').value.replace(/\D/g, '');
-    if (raw.length < 4) return alert('La secuencia base debe tener al menos 4 dígitos.');
-
-    const niveles = [raw.split('').map(Number)];
+  function construirNivelesPiramide(semillaDigits) {
+    const niveles = [semillaDigits.split('').map(Number)];
     while (niveles[niveles.length - 1].length > 1) {
       const actual = niveles[niveles.length - 1];
       const siguiente = [];
@@ -436,10 +689,27 @@
       }
       niveles.push(siguiente);
     }
+    return niveles;
+  }
 
-    document.getElementById('visualPiramide').innerHTML = niveles
-      .map(fila => fila.join(' '))
-      .join('<br>');
+  window.actualizarSemillaPiramide = function () {
+    const modo = document.getElementById('modoPiramide').value;
+    const fecha = document.getElementById('fechaPiramide').value;
+    const sorteo = document.getElementById('ultimoSorteo').value.trim();
+    const [yyyy, mm, dd] = fecha ? fecha.split('-') : ['2026', '12', '28'];
+    let semilla = '';
+    if (modo === 'fecha') semilla = `${dd}${mm}${yyyy}`;
+    else if (modo === 'fecha_sorteo') semilla = `${dd}${mm}${esValido4(sorteo) ? sorteo : '0000'}`;
+    else semilla = esValido4(sorteo) ? sorteo : '7089';
+    document.getElementById('semillaPiramide').value = semilla;
+  };
+
+  window.calcularPiramide = function () {
+    const raw = document.getElementById('semillaPiramide').value.replace(/\D/g, '');
+    if (raw.length < 4) return alert('La secuencia base debe tener al menos 4 dígitos.');
+
+    const niveles = construirNivelesPiramide(raw);
+    document.getElementById('visualPiramide').innerHTML = niveles.map(f => f.join(' ')).join('<br>');
 
     const n = niveles.length;
     const diagIzq = niveles.slice(-4).map(f => f[0]).join('').padStart(4, '0');
@@ -475,6 +745,165 @@
         <div class="num-tag">${c.tag}</div>
       </div>
     `).join('');
+  };
+
+  function reducirPitagorico(num, mantenerMaestros = true) {
+    let n = Math.abs(parseInt(num, 10)) || 0;
+    while (n > 9) {
+      if (mantenerMaestros && (n === 11 || n === 22)) return n;
+      n = String(n).split('').reduce((acc, d) => acc + Number(d), 0);
+    }
+    return n || 1;
+  }
+
+  function valorNombrePitagorico(nombre) {
+    const limpio = nombre.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z]/g, '');
+    if (!limpio) return 7;
+    let suma = 0;
+    for (const ch of limpio) {
+      suma += ((ch.charCodeAt(0) - 65) % 9) + 1;
+    }
+    return reducirPitagorico(suma, false);
+  }
+
+  window.generarEstudioCliente = async function () {
+    const nombre = document.getElementById('cliNombre').value.trim();
+    const nacimiento = document.getElementById('cliNacimiento').value;
+    const fechaJuego = document.getElementById('cliFechaJuego').value;
+    const loteriaDestino = document.getElementById('cliLoteriaDestino').value.trim() || 'Sinuano Día y Noche';
+
+    const l1 = document.getElementById('lot1Num').value.trim();
+    const l2 = document.getElementById('lot2Num').value.trim();
+    const l3 = document.getElementById('lot3Num').value.trim();
+    const l1Name = document.getElementById('lot1Name').value.trim() || 'Lotería 1';
+    const l2Name = document.getElementById('lot2Name').value.trim() || 'Lotería 2';
+    const l3Name = document.getElementById('lot3Name').value.trim() || 'Lotería 3';
+
+    if (!nombre || !nacimiento || !fechaJuego) return alert('Completa nombre, fecha de nacimiento y fecha para jugar.');
+    if (!esValido4(l1) || !esValido4(l2) || !esValido4(l3)) {
+      return alert('Ingresa los últimos 3 resultados válidos (4 cifras) de las 3 loterías de referencia.');
+    }
+
+    const [ny, nm, nd] = nacimiento.split('-');
+    const [jy, jm, jd] = fechaJuego.split('-');
+
+    const nivelesCli = construirNivelesPiramide(`${nd}${nm}${ny}${jd}${jm}`);
+    let num1 = nivelesCli.slice(-4).reverse().map(f => f[0]).join('').padStart(4, '0');
+    if (tieneTriple(num1)) num1 = num1.slice(0, 3) + ESPEJOS[num1[3]];
+
+    const pool = `${l1}${l2}${l3}`.split('');
+    const freq = {};
+    pool.forEach(d => freq[d] = (freq[d] || 0) + 1);
+    const ordenados = Object.keys(freq).sort((a, b) => freq[b] - freq[a]);
+    const cierres = [l1[3], l2[3], l3[3]];
+    const hay9 = cierres.includes('9');
+    const hay4 = cierres.includes('4');
+
+    const dA = ordenados[0] || l1[0];
+    const dB = hay9 ? '9' : (hay4 ? '4' : (ordenados[1] || ESPEJOS[dA]));
+    const dC = hay4 ? dA : (ESPEJOS[ordenados[0]] || l2[2]);
+    const dD = ordenados[2] || ESPEJOS[l3[3]];
+    let num2 = `${dA}${dB}${dC}${dD}`;
+    if (tieneTriple(num2)) num2 = `${dA}${dB}${ESPEJOS[dC]}${dD}`;
+    const motivoRegla2 = [
+      hay9 ? 'Regla 9 activa' : null,
+      hay4 ? 'Regla 4 + Doble' : 'Doble/Repetición',
+      'Espejos 3 loterías'
+    ].filter(Boolean).join(' · ');
+
+    const sumaNac = `${nd}${nm}${ny}`.split('').reduce((a, b) => a + Number(b), 0);
+    const sendero = reducirPitagorico(sumaNac, true);
+    const sumaJuego = `${jd}${jm}${jy}`.split('').reduce((a, b) => a + Number(b), 0);
+    let arcanoNum = ((sendero + sumaJuego - 1) % 22) + 1;
+    const arcano = ARCANOS_TAROT[arcanoNum];
+    const vibracionNombre = valorNombrePitagorico(nombre);
+
+    const t1 = String(arcanoNum).padStart(2, '0');
+    const t2 = String(sendero % 10);
+    const t3 = String(vibracionNombre);
+    let num3 = `${t1}${t2}${t3}`;
+    if (tieneTriple(num3)) num3 = `${t1}${ESPEJOS[t2]}${t3}`;
+
+    const registro = {
+      id: Date.now(),
+      fechaConsulta: fechaJuego,
+      nombre,
+      nacimiento,
+      arcanoNombre: arcano.nombre,
+      arcanoClave: arcano.clave,
+      sendero,
+      num1,
+      num2,
+      motivoRegla2,
+      num3,
+      loteriasRef: `${l1Name}: ${l1} | ${l2Name}: ${l2} | ${l3Name}: ${l3}`,
+      loteriaDestino
+    };
+
+    clientes.unshift(registro);
+    localStorage.setItem(CLIENTES_KEY, JSON.stringify(clientes));
+    renderClientes();
+    mostrarFichaCliente(registro);
+
+    if (firebaseActivo) {
+      await setDoc(doc(db, COL_CLIENTES, String(registro.id)), registro);
+    }
+  };
+
+  function mostrarFichaCliente(reg) {
+    document.getElementById('fichaClienteWrapper').style.display = 'block';
+    document.getElementById('pdfNombre').textContent = reg.nombre;
+    document.getElementById('pdfSubdatos').textContent = `Fecha de nacimiento: ${reg.nacimiento}  |  Válido para jugar: ${reg.fechaConsulta} (${reg.loteriaDestino})`;
+    document.getElementById('pdfArcanoBadge').textContent = `Arcano: ${reg.arcanoNombre}`;
+    document.getElementById('pdfSenderoTxt').textContent = `Sendero de Vida: ${reg.sendero}`;
+    document.getElementById('pdfLecturaTarot').innerHTML = `<strong>Lectura Numerológica & Tarot:</strong> Tu energía personal vibra hoy bajo <strong>${reg.arcanoNombre}</strong> (${reg.arcanoClave}). Al cruzar tu fecha natal con la tendencia actual de las loterías, tus 3 cifras recomendadas son:`;
+    document.getElementById('pdfRefLoterias').textContent = `Referencia 3 loterías: ${reg.loteriasRef}`;
+
+    document.getElementById('pdfTresNumeros').innerHTML = `
+      <div class="num-card pyr">
+        <div style="font-size:0.75rem;color:var(--purple);font-weight:700;">1. Pirámide Invertida</div>
+        <div class="num-big">${reg.num1}</div>
+        <div class="num-tag">Cúspide natal + fecha de juego</div>
+      </div>
+      <div class="num-card">
+        <div style="font-size:0.75rem;color:var(--accent);font-weight:700;">2. Reglas Multi-Lotería</div>
+        <div class="num-big">${reg.num2}</div>
+        <div class="num-tag">${reg.motivoRegla2}</div>
+      </div>
+      <div class="num-card tarot">
+        <div style="font-size:0.75rem;color:var(--gold);font-weight:700;">3. Numerología Tarot</div>
+        <div class="num-big">${reg.num3}</div>
+        <div class="num-tag">${reg.arcanoNombre} + Sendero ${reg.sendero}</div>
+      </div>
+    `;
+  }
+
+  window.verClientePorId = function (id) {
+    const reg = clientes.find(c => c.id === id);
+    if (reg) mostrarFichaCliente(reg);
+  };
+
+  window.exportarClientesCSV = function () {
+    const csv = [
+      'fecha_consulta,nombre,nacimiento,arcano,num1_piramide,num2_reglas,num3_tarot,referencia_loterias',
+      ...clientes.map(c => `"${c.fechaConsulta}","${c.nombre}","${c.nacimiento}","${c.arcanoNombre}",${c.num1},${c.num2},${c.num3},"${c.loteriasRef}"`)
+    ].join('\n');
+    descargarArchivo(csv, 'clientes_numerologia_tarot_2026.csv', 'text/csv');
+  };
+
+  function renderClientes() {
+    document.getElementById('tablaClientes').innerHTML = clientes.map(c => `
+      <tr>
+        <td>${c.fechaConsulta}</td>
+        <td><strong>${c.nombre}</strong></td>
+        <td>${c.nacimiento}</td>
+        <td>${c.arcanoNombre}</td>
+        <td><strong style="color:var(--purple)">${c.num1}</strong></td>
+        <td><strong style="color:var(--accent)">${c.num2}</strong></td>
+        <td><strong style="color:var(--gold)">${c.num3}</strong></td>
+        <td><button class="secondary" style="padding:4px 9px;font-size:0.78rem;" onclick="verClientePorId(${c.id})">Ver PDF</button></td>
+      </tr>
+    `).join('') || '<tr><td colspan="8" style="color:var(--muted);text-align:center;">Aún no hay estudios de clientes guardados.</td></tr>';
   }
 
   function render() {
@@ -542,7 +971,9 @@
   }
 
   actualizarSemillaPiramide();
-  render();
+  ordenarYCachearSorteos();
+  renderClientes();
+  iniciarFirebase();
 </script>
 </body>
 </html>
