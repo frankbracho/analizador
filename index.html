@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analizador Sinuano 2026 & Numerología Tarot</title>
+  <title>Analizador Sinuano 2026 & Portafolio Tarot Pitagórico</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -14,8 +14,10 @@
       --accent: #0f3d91;
       --accent-hover: #0a2b66;
       --gold: #b45309;
+      --gold-light: #fef3c7;
       --gold-bg: #fffbeb;
       --purple: #6d28d9;
+      --purple-bg: #f5f3ff;
       --ok: #047857;
       --ok-bg: #ecfdf5;
       --warn: #dc2626;
@@ -51,6 +53,7 @@
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 18px; box-shadow: var(--shadow);
@@ -91,14 +94,14 @@
     .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 14px; }
     .num-card {
       background: #ffffff; border: 1.5px solid #cbd5e1; border-top: 4px solid var(--accent);
-      border-radius: 10px; padding: 11px; text-align: center; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      border-radius: 10px; padding: 12px; text-align: center; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .num-card.pyr { border-top-color: var(--purple); }
+    .num-card.pyr { border-top-color: var(--purple); background: var(--purple-bg); }
     .num-card.tarot { border-top-color: var(--gold); background: var(--gold-bg); }
-    .num-big { font-size: 1.7rem; font-weight: 800; letter-spacing: 3px; color: var(--accent); }
+    .num-big { font-size: 1.8rem; font-weight: 800; letter-spacing: 3px; color: var(--accent); }
     .num-card.pyr .num-big { color: var(--purple); }
     .num-card.tarot .num-big { color: var(--gold); }
-    .num-tag { font-size: 0.74rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .num-tag { font-size: 0.75rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
 
     .pyramid-box {
       background: var(--card-alt); border: 1px dashed #cbd5e1; border-radius: 10px;
@@ -116,25 +119,165 @@
     th { background: var(--card-alt); color: var(--muted); font-weight: 700; position: sticky; top: 0; }
     .scroll-table { max-height: 250px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
 
+    /* ==================== PORTAFOLIO TAROT & PITAGÓRICO (PDF) ==================== */
     .pdf-sheet {
-      background: #ffffff; border: 2px solid var(--accent); border-radius: 14px;
-      padding: 24px; margin-top: 12px;
+      background: #ffffff;
+      border: 2px solid #d97706;
+      border-radius: 16px;
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
     }
-    .pdf-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+    .pdf-banner {
+      background: linear-gradient(135deg, #0f3d91 0%, #1e3a8a 60%, #78350f 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .arcano-pill {
-      display: inline-block; background: var(--gold-bg); border: 1px solid #fcd34d;
-      color: var(--gold); font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+    .pdf-banner h3 { margin: 2px 0; font-size: 1.4rem; letter-spacing: -0.2px; }
+    .pdf-banner-sub { font-size: 0.82rem; opacity: 0.9; }
+    .pdf-crest {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(253, 224, 71, 0.6);
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-align: right;
+    }
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pitagoras-pill-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .pitagoras-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .pitagoras-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .pitagoras-desc {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .letter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      justify-content: center;
+    }
+    .letter-cell {
+      width: 28px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .letter-cell.vowel { border-color: #f59e0b; background: var(--gold-bg); }
+    .letter-char {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 0;
+      color: var(--text);
+    }
+    .letter-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--card-alt);
+      color: var(--accent);
+      padding: 1px 0;
+    }
+    .letter-cell.vowel .letter-val { background: #fde68a; color: #78350f; }
+    .letter-space { width: 10px; }
+
+    /* CARTAS DE TAROT ILUSTRADAS */
+    .tarot-spread {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .tarot-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
+      border: 2px solid #d97706;
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tarot-role {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .tarot-frame {
+      border: 1.5px solid #f59e0b;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 8px;
+      margin-bottom: 8px;
+    }
+    .tarot-roman {
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+    .tarot-title {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 4px 0;
+    }
+    .tarot-meaning {
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.35;
     }
 
     @media print {
-      body { background: #ffffff; padding: 0; }
+      @page { size: letter; margin: 10mm; }
+      body { background: #ffffff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       header, #panelAnalizador, .no-print { display: none !important; }
       #panelClientes { display: block !important; }
       .card { box-shadow: none; border: none; padding: 0; }
-      .pdf-sheet { border: 2px solid #0f3d91; margin: 0; }
+      .pdf-sheet { border: 2px solid #b45309; padding: 16px; margin: 0; }
     }
   </style>
 </head>
@@ -144,7 +287,7 @@
     <h1>Analizador Sinuano 2026 & Tarot</h1>
     <div class="nav-tabs">
       <button class="tab-btn active" id="btnTabAnalizador" onclick="cambiarTab('analizador')">1. Laboratorio & Sinuano</button>
-      <button class="tab-btn" id="btnTabClientes" onclick="cambiarTab('clientes')">2. Clientes (Tarot & PDF)</button>
+      <button class="tab-btn" id="btnTabClientes" onclick="cambiarTab('clientes')">2. Clientes (Portafolio Tarot & PDF)</button>
     </div>
     <div class="badges">
       <span class="badge" id="fbStatusBadge">Firebase: Conectando...</span>
@@ -295,15 +438,15 @@
     </section>
   </div>
 
-  <!-- ==================== PESTAÑA 2: CLIENTES (NUMEROLOGÍA TAROT + PDF) ==================== -->
+  <!-- ==================== PESTAÑA 2: CLIENTES (PORTAFOLIO TAROT & PITAGÓRICO) ==================== -->
   <div id="panelClientes" class="tab-panel">
     <section class="card no-print">
-      <h2>Estudio Personalizado para Cliente (3 Números + Reporte PDF)</h2>
+      <h2>Generador de Portafolio Tarot & Numerología Pitagórica (PDF)</h2>
       <div class="grid-2">
         <div>
           <div class="row">
             <div>
-              <label>Nombre completo del cliente</label>
+              <label>Nombre completo del cliente (para traducción pitagórica)</label>
               <input type="text" id="cliNombre" placeholder="Ej: María Fernanda Gómez" />
             </div>
             <div>
@@ -324,7 +467,7 @@
         </div>
 
         <div>
-          <label>Últimos 3 sorteos de 3 loterías de referencia (para el Número #2 por Reglas):</label>
+          <label>Base interna de cálculo (no aparece en el PDF del cliente):</label>
           <div class="row">
             <div>
               <input type="text" id="lot1Name" value="Sinuano Día" style="margin-bottom:4px;font-size:0.8rem;" />
@@ -340,35 +483,46 @@
             </div>
           </div>
           <div class="row">
-            <button class="gold" onclick="generarEstudioCliente()">Generar 3 Números y Guardar en Firebase</button>
-            <button onclick="window.print()">Guardar / Imprimir PDF</button>
+            <button class="gold" onclick="generarEstudioCliente()">Crear Portafolio y Guardar en Firebase</button>
+            <button onclick="window.print()">Descargar / Imprimir PDF</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FICHA PDF DEL CLIENTE -->
+    <!-- PORTAFOLIO IMPRIMIBLE / PDF DEL CLIENTE -->
     <section class="card" id="fichaClienteWrapper" style="display:none;">
       <div class="pdf-sheet" id="fichaClientePDF">
-        <div class="pdf-header">
+        <!-- CABECERA PORTAFOLIO -->
+        <div class="pdf-banner">
           <div>
-            <div style="font-size:0.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Estudio de Numerología Aplicada & Tarot</div>
-            <h2 style="border:none;margin:4px 0;padding:0;font-size:1.35rem;color:var(--accent);" id="pdfNombre">Cliente</h2>
-            <div style="font-size:0.85rem;color:var(--muted);" id="pdfSubdatos">Nacimiento: — | Fecha de juego: —</div>
+            <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:1.2px;color:#fde68a;font-weight:700;">Portafolio Personal · Tarot & Numerología Pitagórica</div>
+            <h3 id="pdfNombre">Cliente</h3>
+            <div class="pdf-banner-sub" id="pdfSubdatos">Nacimiento: — | Vigencia: —</div>
           </div>
-          <div style="text-align:right;">
-            <span class="arcano-pill" id="pdfArcanoBadge">Arcano Regente</span>
-            <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;" id="pdfSenderoTxt">Sendero de Vida: —</div>
+          <div class="pdf-crest">
+            <div style="font-size:0.72rem;color:#fde68a;font-weight:700;">ARCANA PRINCIPAL</div>
+            <div style="font-size:1rem;font-weight:800;" id="pdfArcanoBadge">—</div>
+            <div style="font-size:0.74rem;opacity:0.9;" id="pdfSenderoTxt">Sendero de Vida: —</div>
           </div>
         </div>
 
-        <p style="font-size:0.9rem;color:var(--text);line-height:1.5;margin-bottom:16px;" id="pdfLecturaTarot"></p>
+        <!-- SECCIÓN 1: MAPA PITAGÓRICO DEL NOMBRE Y FECHA -->
+        <div class="section-kicker">✦ 1. Traducción Numérica Pitagórica (Nombre Completo & Fecha Natal)</div>
+        <div class="grid-4" id="pdfMapaPitagorico"></div>
+        <div class="letter-grid" id="pdfMatrizLetras"></div>
 
+        <!-- SECCIÓN 2: TIRADA DE 3 CARTAS DEL TAROT -->
+        <div class="section-kicker">✦ 2. Tirada Astral de Tres Cartas (Arcanos Mayores)</div>
+        <div class="tarot-spread" id="pdfCartasTarot"></div>
+
+        <!-- SECCIÓN 3: LOS 3 NÚMEROS DE LA SUERTE -->
+        <div class="section-kicker">✦ 3. Tus Tres Cifras Maestras para Jugar (4 Cifras & Pares)</div>
         <div class="grid-3" id="pdfTresNumeros"></div>
 
-        <div style="margin-top:18px;padding-top:12px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);">
-          <span id="pdfRefLoterias">Base multi-lotería: —</span>
-          <span>Sugerencia: Jugar directo y combinado (4 cifras)</span>
+        <div style="margin-top:16px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.76rem;color:var(--muted);">
+          <span id="pdfParesSuerte">Pares vibracionales sugeridos: —</span>
+          <span>Modalidad recomendada: Pleno directo y combinado de 4 cifras</span>
         </div>
       </div>
     </section>
@@ -380,12 +534,13 @@
         <table>
           <thead>
             <tr>
-              <th>Fecha Consulta</th>
+              <th>Fecha</th>
               <th>Cliente</th>
               <th>Nacimiento</th>
+              <th>Pitagórico (S/E/A/P)</th>
               <th>Arcano</th>
               <th>#1 Pirámide</th>
-              <th>#2 Reglas 3 Lot.</th>
+              <th>#2 Sincronía</th>
               <th>#3 Tarot</th>
               <th>Acción</th>
             </tr>
@@ -421,29 +576,42 @@
 
   const ESPEJOS = { '0':'5','5':'0','1':'6','6':'1','2':'7','7':'2','3':'8','8':'3','4':'9','9':'4' };
   const ARCANOS_TAROT = {
-    1: { nombre: 'I. El Mago', clave: 'Iniciativa, enfoque y apertura de caminos nuevos.' },
-    2: { nombre: 'II. La Sacerdotisa', clave: 'Intuición profunda, ciclos ocultos y sabiduría interior.' },
-    3: { nombre: 'III. La Emperatriz', clave: 'Abundancia, expansión material y creatividad fértil.' },
-    4: { nombre: 'IV. El Emperador', clave: 'Estructura, estabilidad numérica y concreción firme.' },
-    5: { nombre: 'V. El Sumo Sacerdote', clave: 'Orden, consejo oportuno y alineación espiritual.' },
-    6: { nombre: 'VI. Los Enamorados', clave: 'Elección acertada, armonía y dualidad favorable.' },
-    7: { nombre: 'VII. El Carro', clave: 'Avance rápido, triunfo y movimiento decidido.' },
-    8: { nombre: 'VIII. La Justicia', clave: 'Equilibrio exacto, retorno justo y claridad.' },
-    9: { nombre: 'IX. El Ermitaño', clave: 'Prudencia, cierre de ciclo y luz propia.' },
-    10: { nombre: 'X. La Rueda de la Fortuna', clave: 'Giro favorable del destino, ciclos que se activan.' },
-    11: { nombre: 'XI. La Fuerza (Maestro 11)', clave: 'Dominio interior, magnetismo alto y vibración maestra.' },
-    12: { nombre: 'XII. El Colgado', clave: 'Cambio de perspectiva, inversión de espejos y pausa.' },
-    13: { nombre: 'XIII. La Transformación', clave: 'Renovación total, cierre de lo viejo y renacer.' },
-    14: { nombre: 'XIV. La Templanza', clave: 'Flujo armónico, mezcla equilibrada de energías.' },
-    15: { nombre: 'XV. El Diablo', clave: 'Fuerza magnética terrenal, ambición y atracción.' },
-    16: { nombre: 'XVI. La Torre', clave: 'Ruptura súbita de rachas y sorpresa inesperada.' },
-    17: { nombre: 'XVII. La Estrella', clave: 'Esperanza luminosa, guía astral y buena fortuna.' },
-    18: { nombre: 'XVIII. La Luna', clave: 'Reflejos, sueños reveladores y números espejo.' },
-    19: { nombre: 'XIX. El Sol', clave: 'Claridad total, éxito visible y vitalidad plena.' },
-    20: { nombre: 'XX. El Juicio', clave: 'Llamado oportuno, despertar y renovación.' },
-    21: { nombre: 'XXI. El Mundo', clave: 'Realización completa, cierre exitoso y plenitud.' },
-    22: { nombre: '0 / XXII. El Loco (Maestro 22)', clave: 'Salto de fe, libertad absoluta y potencial ilimitado.' }
+    1:  { romano: 'I',    nombre: 'El Mago',             simbolo: '✦', clave: 'Iniciativa creadora, enfoque mental y apertura de nuevos caminos.' },
+    2:  { romano: 'II',   nombre: 'La Sacerdotisa',      simbolo: '☽', clave: 'Intuición profunda, ciclos ocultos y sabiduría silenciosa.' },
+    3:  { romano: 'III',  nombre: 'La Emperatriz',       simbolo: '♛', clave: 'Abundancia fértil, expansión material y creatividad próspera.' },
+    4:  { romano: 'IV',   nombre: 'El Emperador',        simbolo: '❖', clave: 'Estructura firme, estabilidad numérica y concreción segura.' },
+    5:  { romano: 'V',    nombre: 'El Sumo Sacerdote',   simbolo: ' keys', clave: 'Orden superior, guía oportuna y alineación espiritual.' },
+    6:  { romano: 'VI',   nombre: 'Los Enamorados',      simbolo: '♡', clave: 'Elección acertada, armonía y dualidad favorable.' },
+    7:  { romano: 'VII',  nombre: 'El Carro',            simbolo: '⚡', clave: 'Avance rápido, triunfo decidido y movimiento imparable.' },
+    8:  { romano: 'VIII', nombre: 'La Justicia',         simbolo: '⚖', clave: 'Equilibrio exacto, retorno justo y claridad de resultado.' },
+    9:  { romano: 'IX',   nombre: 'El Ermitaño',         simbolo: '✴', clave: 'Prudencia sabida, cierre de ciclo y luz propia.' },
+    10: { romano: 'X',    nombre: 'La Rueda de Fortuna', simbolo: '☸', clave: 'Giro favorable del destino y ciclos que se activan a favor.' },
+    11: { romano: 'XI',   nombre: 'La Fuerza (11)',      simbolo: '∞', clave: 'Dominio interior, magnetismo elevado y vibración maestra.' },
+    12: { romano: 'XII',  nombre: 'El Colgado',          simbolo: '⧖', clave: 'Cambio de perspectiva, reflejos espejo y pausa reveladora.' },
+    13: { romano: 'XIII', nombre: 'La Transformación',   simbolo: 'phoenix', clave: 'Renovación total, cierre de lo viejo y renacer energético.' },
+    14: { romano: 'XIV',  nombre: 'La Templanza',        simbolo: '♒', clave: 'Flujo armónico, alquimia y mezcla equilibrada de energías.' },
+    15: { romano: 'XV',   nombre: 'El Diablo',           simbolo: '🔥', clave: 'Fuerza magnética terrenal, ambición y atracción material.' },
+    16: { romano: 'XVI',  nombre: 'La Torre',            simbolo: '⚡', clave: 'Ruptura súbita de rachas pasadas y sorpresa inesperada.' },
+    17: { romano: 'XVII', nombre: 'La Estrella',         simbolo: '★', clave: 'Esperanza luminosa, guía astral y buena fortuna clara.' },
+    18: { romano: 'XVIII',nombre: 'La Luna',             simbolo: '☾', clave: 'Reflejos intuitivos, sueños reveladores y números espejo.' },
+    19: { romano: 'XIX',  nombre: 'El Sol',              simbolo: '☀', clave: 'Claridad total, éxito visible y vitalidad radiante.' },
+    20: { romano: 'XX',   nombre: 'El Juicio',           simbolo: '🎺', clave: 'Llamado oportuno, despertar y renovación de suerte.' },
+    21: { romano: 'XXI',  nombre: 'El Mundo',            simbolo: '🌐', clave: 'Realización completa, cierre exitoso y plenitud total.' },
+    22: { romano: '0/XXII',nombre:'El Loco (22)',        simbolo: '✺', clave: 'Salto de fe, libertad absoluta y potencial maestro ilimitado.' }
   };
+
+  function svgCartaTarot(num, romano) {
+    return `
+      <svg width="72" height="88" viewBox="0 0 72 88" style="display:block;margin:4px auto;">
+        <rect x="3" y="3" width="66" height="82" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <rect x="8" y="8" width="56" height="72" rx="5" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 2"/>
+        <circle cx="36" cy="44" r="19" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <polygon points="36,27 41,39 54,39 43,47 47,59 36,51 25,59 29,47 18,39 31,39" fill="none" stroke="#b45309" stroke-width="1.3"/>
+        <text x="36" y="20" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f" font-family="Georgia, serif">${romano}</text>
+        <text x="36" y="75" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f3d91">${String(num).padStart(2,'0')}</text>
+      </svg>
+    `;
+  }
 
   const STORAGE_KEY = 'sinuano_2026_bd_v3';
   const CLIENTES_KEY = 'sinuano_clientes_tarot_v1';
@@ -507,12 +675,8 @@
   window.migrarLocalAFirebase = async function () {
     if (!firebaseActivo) return alert("Sin conexión activa a Firebase.");
     const batch = writeBatch(db);
-    for (const s of historial) {
-      batch.set(doc(db, COL_SORTEOS, `${s.fecha}_${s.turno}`), s);
-    }
-    for (const c of clientes) {
-      batch.set(doc(db, COL_CLIENTES, String(c.id)), c);
-    }
+    for (const s of historial) batch.set(doc(db, COL_SORTEOS, `${s.fecha}_${s.turno}`), s);
+    for (const c of clientes) batch.set(doc(db, COL_CLIENTES, String(c.id)), c);
     await batch.commit();
     alert(`Sincronización lista: ${historial.length} sorteos y ${clientes.length} clientes guardados en proyectonumeros.`);
   };
@@ -556,9 +720,7 @@
     actualizarSemillaPiramide();
     ordenarYCachearSorteos();
 
-    if (firebaseActivo) {
-      await setDoc(doc(db, COL_SORTEOS, `${fecha}_${turno}`), registro);
-    }
+    if (firebaseActivo) await setDoc(doc(db, COL_SORTEOS, `${fecha}_${turno}`), registro);
   };
 
   function normalizarFecha(linea) {
@@ -677,12 +839,10 @@
     `).join('') || '<p style="color:var(--warn)">Sin suficientes coincidencias; flexibiliza una regla.</p>';
   };
 
-  // PIRÁMIDE INVERTIDA: Si la suma >= 10, se suman sus dígitos hasta quedar de 1 cifra
+  // PIRÁMIDE INVERTIDA: Si la suma >= 10, se suman sus dígitos
   function reducirSumaPiramide(a, b) {
     let suma = a + b;
-    while (suma >= 10) {
-      suma = Math.floor(suma / 10) + (suma % 10);
-    }
+    while (suma >= 10) suma = Math.floor(suma / 10) + (suma % 10);
     return suma;
   }
 
@@ -754,6 +914,7 @@
     `).join('');
   };
 
+  // ==================== NUMEROLOGÍA PITAGÓRICA COMPLETA & TAROT ====================
   function reducirPitagorico(num, mantenerMaestros = true) {
     let n = Math.abs(parseInt(num, 10)) || 0;
     while (n > 9) {
@@ -763,14 +924,31 @@
     return n || 1;
   }
 
-  function valorNombrePitagorico(nombre) {
-    const limpio = nombre.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z]/g, '');
-    if (!limpio) return 7;
-    let suma = 0;
+  function analizarNombrePitagorico(nombre) {
+    const limpio = nombre.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z\s]/g, '');
+    const vocalesSet = new Set(['A', 'E', 'I', 'O', 'U']);
+    let sumaTotal = 0, sumaVocales = 0, sumaConsonantes = 0;
+    const letras = [];
+
     for (const ch of limpio) {
-      suma += ((ch.charCodeAt(0) - 65) % 9) + 1;
+      if (ch === ' ') {
+        letras.push({ ch: ' ', val: 0, esVocal: false });
+        continue;
+      }
+      const val = ((ch.charCodeAt(0) - 65) % 9) + 1;
+      const esVocal = vocalesSet.has(ch);
+      sumaTotal += val;
+      if (esVocal) sumaVocales += val;
+      else sumaConsonantes += val;
+      letras.push({ ch, val, esVocal });
     }
-    return reducirPitagorico(suma, false);
+
+    return {
+      expresion: reducirPitagorico(sumaTotal, true),
+      alma: reducirPitagorico(sumaVocales, true),
+      personalidad: reducirPitagorico(sumaConsonantes, true),
+      letras: letras.slice(0, 28) // Límite visual limpio para la ficha
+    };
   }
 
   window.generarEstudioCliente = async function () {
@@ -782,22 +960,34 @@
     const l1 = document.getElementById('lot1Num').value.trim();
     const l2 = document.getElementById('lot2Num').value.trim();
     const l3 = document.getElementById('lot3Num').value.trim();
-    const l1Name = document.getElementById('lot1Name').value.trim() || 'Lotería 1';
-    const l2Name = document.getElementById('lot2Name').value.trim() || 'Lotería 2';
-    const l3Name = document.getElementById('lot3Name').value.trim() || 'Lotería 3';
 
-    if (!nombre || !nacimiento || !fechaJuego) return alert('Completa nombre, fecha de nacimiento y fecha para jugar.');
+    if (!nombre || !nacimiento || !fechaJuego) return alert('Completa nombre completo, fecha de nacimiento y fecha para jugar.');
     if (!esValido4(l1) || !esValido4(l2) || !esValido4(l3)) {
-      return alert('Ingresa los últimos 3 resultados válidos (4 cifras) de las 3 loterías de referencia.');
+      return alert('Ingresa los 3 números base de 4 cifras en el panel superior para calcular la sincronía.');
     }
 
     const [ny, nm, nd] = nacimiento.split('-');
     const [jy, jm, jd] = fechaJuego.split('-');
 
+    // Cálculo Pitagórico completo
+    const pitNombre = analizarNombrePitagorico(nombre);
+    const sumaNac = `${nd}${nm}${ny}`.split('').reduce((a, b) => a + Number(b), 0);
+    const sendero = reducirPitagorico(sumaNac, true);
+    const natalicio = reducirPitagorico(Number(nd), true);
+    const anioPersonal = reducirPitagorico(Number(nd) + Number(nm) + Number(jy), false);
+
+    // 3 Arcanos Mayores del Tarot (Tirada Astral)
+    const arcanoNatalNum = ((sendero - 1) % 22) + 1;
+    const sumaJuego = `${jd}${jm}${jy}`.split('').reduce((a, b) => a + Number(b), 0);
+    const arcanoDiaNum = ((sendero + sumaJuego - 1) % 22) + 1;
+    const arcanoSintesisNum = ((pitNombre.expresion + anioPersonal + arcanoDiaNum - 1) % 22) + 1;
+
+    // NÚMERO 1: PIRÁMIDE INVERTIDA PERSONAL (con reducción >= 10)
     const nivelesCli = construirNivelesPiramide(`${nd}${nm}${ny}${jd}${jm}`);
     let num1 = nivelesCli.slice(-4).reverse().map(f => f[0]).join('').padStart(4, '0');
     if (tieneTriple(num1)) num1 = num1.slice(0, 3) + ESPEJOS[num1[3]];
 
+    // NÚMERO 2: REGLAS SOBRE 3 SORTEOS DE 3 LOTERÍAS (sin mostrar referencias en el PDF)
     const pool = `${l1}${l2}${l3}`.split('');
     const freq = {};
     pool.forEach(d => freq[d] = (freq[d] || 0) + 1);
@@ -813,38 +1003,43 @@
     let num2 = `${dA}${dB}${dC}${dD}`;
     if (tieneTriple(num2)) num2 = `${dA}${dB}${ESPEJOS[dC]}${dD}`;
     const motivoRegla2 = [
-      hay9 ? 'Regla 9 activa' : null,
-      hay4 ? 'Regla 4 + Doble' : 'Doble/Repetición',
-      'Espejos 3 loterías'
+      hay9 ? 'Frecuencia 9' : null,
+      hay4 ? 'Armonía 4 + Doble' : 'Repetición & Espejo'
     ].filter(Boolean).join(' · ');
 
-    const sumaNac = `${nd}${nm}${ny}`.split('').reduce((a, b) => a + Number(b), 0);
-    const sendero = reducirPitagorico(sumaNac, true);
-    const sumaJuego = `${jd}${jm}${jy}`.split('').reduce((a, b) => a + Number(b), 0);
-    let arcanoNum = ((sendero + sumaJuego - 1) % 22) + 1;
-    const arcano = ARCANOS_TAROT[arcanoNum];
-    const vibracionNombre = valorNombrePitagorico(nombre);
-
-    const t1 = String(arcanoNum).padStart(2, '0');
-    const t2 = String(sendero % 10);
-    const t3 = String(vibracionNombre);
+    // NÚMERO 3: NUMEROLOGÍA PITAGÓRICA + TAROT
+    const t1 = String(arcanoDiaNum).padStart(2, '0');
+    const t2 = String(pitNombre.expresion % 10);
+    const t3 = String(pitNombre.alma % 10);
     let num3 = `${t1}${t2}${t3}`;
     if (tieneTriple(num3)) num3 = `${t1}${ESPEJOS[t2]}${t3}`;
+
+    const par1 = `${String(sendero).padStart(2,'0')}`;
+    const par2 = `${String(pitNombre.expresion).padStart(2,'0')}`;
+    const par3 = `${String(arcanoDiaNum).padStart(2,'0')}`;
 
     const registro = {
       id: Date.now(),
       fechaConsulta: fechaJuego,
       nombre,
       nacimiento,
-      arcanoNombre: arcano.nombre,
-      arcanoClave: arcano.clave,
+      loteriaDestino,
       sendero,
+      natalicio,
+      anioPersonal,
+      expresion: pitNombre.expresion,
+      alma: pitNombre.alma,
+      personalidad: pitNombre.personalidad,
+      letras: pitNombre.letras,
+      arcanoNatalNum,
+      arcanoDiaNum,
+      arcanoSintesisNum,
+      arcanoNombre: ARCANOS_TAROT[arcanoDiaNum].nombre,
       num1,
       num2,
       motivoRegla2,
       num3,
-      loteriasRef: `${l1Name}: ${l1} | ${l2Name}: ${l2} | ${l3Name}: ${l3}`,
-      loteriaDestino
+      pares: `${par1} · ${par2} · ${par3}`
     };
 
     clientes.unshift(registro);
@@ -860,29 +1055,99 @@
   function mostrarFichaCliente(reg) {
     document.getElementById('fichaClienteWrapper').style.display = 'block';
     document.getElementById('pdfNombre').textContent = reg.nombre;
-    document.getElementById('pdfSubdatos').textContent = `Fecha de nacimiento: ${reg.nacimiento}  |  Válido para jugar: ${reg.fechaConsulta} (${reg.loteriaDestino})`;
-    document.getElementById('pdfArcanoBadge').textContent = `Arcano: ${reg.arcanoNombre}`;
-    document.getElementById('pdfSenderoTxt').textContent = `Sendero de Vida: ${reg.sendero}`;
-    document.getElementById('pdfLecturaTarot').innerHTML = `<strong>Lectura Numerológica & Tarot:</strong> Tu energía personal vibra hoy bajo <strong>${reg.arcanoNombre}</strong> (${reg.arcanoClave}). Al cruzar tu fecha natal con la tendencia actual de las loterías, tus 3 cifras recomendadas son:`;
-    document.getElementById('pdfRefLoterias').textContent = `Referencia 3 loterías: ${reg.loteriasRef}`;
+    document.getElementById('pdfSubdatos').textContent = `Fecha de nacimiento: ${reg.nacimiento}  |  Vigencia: ${reg.fechaConsulta} (${reg.loteriaDestino})`;
 
+    const arcDia = ARCANOS_TAROT[reg.arcanoDiaNum || 1];
+    const arcNat = ARCANOS_TAROT[reg.arcanoNatalNum || 1];
+    const arcSin = ARCANOS_TAROT[reg.arcanoSintesisNum || 1];
+
+    document.getElementById('pdfArcanoBadge').textContent = `${arcDia.romano}. ${arcDia.nombre}`;
+    document.getElementById('pdfSenderoTxt').textContent = `Sendero de Vida: ${reg.sendero} · Año Personal: ${reg.anioPersonal || '—'}`;
+
+    // Mapa Pitagórico (4 tarjetas)
+    document.getElementById('pdfMapaPitagorico').innerHTML = `
+      <div class="pitagoras-pill-box">
+        <div class="pitagoras-num">${reg.sendero}</div>
+        <div class="pitagoras-label">Sendero de Vida</div>
+        <div class="pitagoras-desc">Misión por fecha natal</div>
+      </div>
+      <div class="pitagoras-pill-box">
+        <div class="pitagoras-num">${reg.expresion || '—'}</div>
+        <div class="pitagoras-label">Destino / Expresión</div>
+        <div class="pitagoras-desc">Suma total del nombre</div>
+      </div>
+      <div class="pitagoras-pill-box">
+        <div class="pitagoras-num">${reg.alma || '—'}</div>
+        <div class="pitagoras-label">Impulso del Alma</div>
+        <div class="pitagoras-desc">Vibración de vocales</div>
+      </div>
+      <div class="pitagoras-pill-box">
+        <div class="pitagoras-num">${reg.personalidad || '—'}</div>
+        <div class="pitagoras-label">Personalidad</div>
+        <div class="pitagoras-desc">Consonantes & Año ${reg.anioPersonal || ''}</div>
+      </div>
+    `;
+
+    // Matriz visual de letras pitagóricas
+    const letrasData = reg.letras || analizarNombrePitagorico(reg.nombre).letras;
+    document.getElementById('pdfMatrizLetras').innerHTML = letrasData.map(item => {
+      if (item.ch === ' ') return `<div class="letter-space"></div>`;
+      return `
+        <div class="letter-cell ${item.esVocal ? 'vowel' : ''}">
+          <div class="letter-char">${item.ch}</div>
+          <div class="letter-val">${item.val}</div>
+        </div>
+      `;
+    }).join('');
+
+    // 3 Cartas del Tarot ilustradas
+    document.getElementById('pdfCartasTarot').innerHTML = `
+      <div class="tarot-card">
+        <div class="tarot-role">Carta I · Esencia Natal</div>
+        <div class="tarot-frame">
+          ${svgCartaTarot(reg.arcanoNatalNum || 1, arcNat.romano)}
+          <div class="tarot-title">${arcNat.nombre}</div>
+        </div>
+        <div class="tarot-meaning">${arcNat.clave}</div>
+      </div>
+      <div class="tarot-card">
+        <div class="tarot-role">Carta II · Energía del Día</div>
+        <div class="tarot-frame">
+          ${svgCartaTarot(reg.arcanoDiaNum || 1, arcDia.romano)}
+          <div class="tarot-title">${arcDia.nombre}</div>
+        </div>
+        <div class="tarot-meaning">${arcDia.clave}</div>
+      </div>
+      <div class="tarot-card">
+        <div class="tarot-role">Carta III · Apertura & Suerte</div>
+        <div class="tarot-frame">
+          ${svgCartaTarot(reg.arcanoSintesisNum || 1, arcSin.romano)}
+          <div class="tarot-title">${arcSin.nombre}</div>
+        </div>
+        <div class="tarot-meaning">${arcSin.clave}</div>
+      </div>
+    `;
+
+    // Los 3 números finales (sin referencias externas)
     document.getElementById('pdfTresNumeros').innerHTML = `
       <div class="num-card pyr">
-        <div style="font-size:0.75rem;color:var(--purple);font-weight:700;">1. Pirámide Invertida</div>
+        <div style="font-size:0.75rem;color:var(--purple);font-weight:700;">1. Pirámide Invertida Natal</div>
         <div class="num-big">${reg.num1}</div>
-        <div class="num-tag">Cúspide natal + fecha de juego</div>
+        <div class="num-tag">Cúspide fecha de nacimiento + día</div>
       </div>
       <div class="num-card">
-        <div style="font-size:0.75rem;color:var(--accent);font-weight:700;">2. Reglas Multi-Lotería</div>
+        <div style="font-size:0.75rem;color:var(--accent);font-weight:700;">2. Sincronía Astral & Espejos</div>
         <div class="num-big">${reg.num2}</div>
         <div class="num-tag">${reg.motivoRegla2}</div>
       </div>
       <div class="num-card tarot">
-        <div style="font-size:0.75rem;color:var(--gold);font-weight:700;">3. Numerología Tarot</div>
+        <div style="font-size:0.75rem;color:var(--gold);font-weight:700;">3. Vibración Tarot & Nombre</div>
         <div class="num-big">${reg.num3}</div>
-        <div class="num-tag">${reg.arcanoNombre} + Sendero ${reg.sendero}</div>
+        <div class="num-tag">Arcano ${arcDia.romano} + Expresión ${reg.expresion || reg.sendero}</div>
       </div>
     `;
+
+    document.getElementById('pdfParesSuerte').textContent = `Pares vibracionales clave (2 cifras): ${reg.pares || `${reg.sendero} · ${reg.arcanoDiaNum}`}`;
   }
 
   window.verClientePorId = function (id) {
@@ -892,10 +1157,10 @@
 
   window.exportarClientesCSV = function () {
     const csv = [
-      'fecha_consulta,nombre,nacimiento,arcano,num1_piramide,num2_reglas,num3_tarot,referencia_loterias',
-      ...clientes.map(c => `"${c.fechaConsulta}","${c.nombre}","${c.nacimiento}","${c.arcanoNombre}",${c.num1},${c.num2},${c.num3},"${c.loteriasRef}"`)
+      'fecha_consulta,nombre,nacimiento,sendero,expresion,alma,personalidad,arcano,num1_piramide,num2_sincronia,num3_tarot',
+      ...clientes.map(c => `"${c.fechaConsulta}","${c.nombre}","${c.nacimiento}",${c.sendero},${c.expresion||''},${c.alma||''},${c.personalidad||''},"${c.arcanoNombre}",${c.num1},${c.num2},${c.num3}`)
     ].join('\n');
-    descargarArchivo(csv, 'clientes_numerologia_tarot_2026.csv', 'text/csv');
+    descargarArchivo(csv, 'portafolio_clientes_tarot_2026.csv', 'text/csv');
   };
 
   function renderClientes() {
@@ -904,13 +1169,14 @@
         <td>${c.fechaConsulta}</td>
         <td><strong>${c.nombre}</strong></td>
         <td>${c.nacimiento}</td>
+        <td>${c.sendero}/${c.expresion||'—'}/${c.alma||'—'}/${c.personalidad||'—'}</td>
         <td>${c.arcanoNombre}</td>
         <td><strong style="color:var(--purple)">${c.num1}</strong></td>
         <td><strong style="color:var(--accent)">${c.num2}</strong></td>
         <td><strong style="color:var(--gold)">${c.num3}</strong></td>
         <td><button class="secondary" style="padding:4px 9px;font-size:0.78rem;" onclick="verClientePorId(${c.id})">Ver PDF</button></td>
       </tr>
-    `).join('') || '<tr><td colspan="8" style="color:var(--muted);text-align:center;">Aún no hay estudios de clientes guardados.</td></tr>';
+    `).join('') || '<tr><td colspan="9" style="color:var(--muted);text-align:center;">Aún no hay portafolios de clientes guardados.</td></tr>';
   }
 
   function render() {
