@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Analizador Sinuano 2026 & Numerología Tarot (Firebase)</title>
+  <title>Analizador Sinuano 2026 & Numerología Tarot</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -147,7 +147,7 @@
       <button class="tab-btn" id="btnTabClientes" onclick="cambiarTab('clientes')">2. Clientes (Tarot & PDF)</button>
     </div>
     <div class="badges">
-      <span class="badge offline" id="fbStatusBadge">Firebase: Configura tus claves</span>
+      <span class="badge" id="fbStatusBadge">Firebase: Conectando...</span>
       <span class="badge" id="totalBadge">BD 2026: 0 sorteos</span>
     </div>
   </header>
@@ -202,7 +202,7 @@
 
       <!-- PIRÁMIDE INVERTIDA -->
       <section class="card">
-        <h2>Pirámide Invertida (5 Posibilidades)</h2>
+        <h2>Pirámide Invertida (Reducción ≥ 10 → 5 Números)</h2>
         <div class="row">
           <div>
             <label for="modoPiramide">Base de cálculo</label>
@@ -214,13 +214,13 @@
           </div>
           <div>
             <label for="fechaPiramide">Fecha objetivo</label>
-            <input type="date" id="fechaPiramide" value="2026-12-28" onchange="actualizarSemillaPiramide()" />
+            <input type="date" id="fechaPiramide" value="2026-12-30" onchange="actualizarSemillaPiramide()" />
           </div>
         </div>
         <div class="row">
           <div>
             <label for="semillaPiramide">Secuencia base (editable)</label>
-            <input type="text" id="semillaPiramide" maxlength="12" placeholder="28122026" />
+            <input type="text" id="semillaPiramide" maxlength="12" placeholder="30122026" />
           </div>
         </div>
 
@@ -233,15 +233,15 @@
     <!-- GESTOR DE BASE DE DATOS 2026 (FIREBASE + LOCAL) -->
     <section class="card">
       <h2>
-        <span>Base de Datos Histórica 2026 (Firebase Cloud)</span>
-        <button class="secondary" style="padding:5px 10px;font-size:0.78rem;" onclick="migrarLocalAFirebase()">Subir datos locales a Firebase</button>
+        <span>Base de Datos Histórica 2026 (proyectonumeros)</span>
+        <button class="secondary" style="padding:5px 10px;font-size:0.78rem;" onclick="migrarLocalAFirebase()">Sincronizar locales a Firebase</button>
       </h2>
       <div class="grid-2">
         <div>
           <div class="row">
             <div>
               <label>Fecha (2026)</label>
-              <input type="date" id="fechaInput" value="2026-12-28" />
+              <input type="date" id="fechaInput" value="2026-12-30" />
             </div>
             <div>
               <label>Sorteo</label>
@@ -264,7 +264,7 @@
 
         <div>
           <label>Importar texto copiado de páginas web (detecta fecha, Día/Noche y 4 cifras):</label>
-          <textarea id="loteInput" rows="2" placeholder="2026-12-28, Día, 4299&#10;28/12/2026 Sinuano Noche 8450"></textarea>
+          <textarea id="loteInput" rows="2" placeholder="2026-12-30, Día, 4299&#10;30/12/2026 Sinuano Noche 8450"></textarea>
           <div class="row" style="margin-top:8px;">
             <button onclick="importarTextoInteligente()">Extraer y Subir a Firebase</button>
             <button class="secondary" onclick="borrarTodo()" style="color:var(--warn);border-color:#fecaca;">Vaciar BD</button>
@@ -314,7 +314,7 @@
           <div class="row">
             <div>
               <label>Fecha para jugar</label>
-              <input type="date" id="cliFechaJuego" value="2026-12-28" />
+              <input type="date" id="cliFechaJuego" value="2026-12-30" />
             </div>
             <div>
               <label>Lotería sugerida</label>
@@ -399,18 +399,19 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-analytics.js";
   import {
-    getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot, writeBatch
+    getFirestore, collection, doc, setDoc, getDocs, onSnapshot, writeBatch
   } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
-  // ==================== PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE ====================
-  const FIREBASE_CONFIG = {
-    apiKey: "TU_API_KEY",
-    authDomain: "TU_PROYECTO.firebaseapp.com",
-    projectId: "TU_PROYECTO_ID",
-    storageBucket: "TU_PROYECTO.appspot.com",
-    messagingSenderId: "TU_SENDER_ID",
-    appId: "TU_APP_ID"
+  const firebaseConfig = {
+    apiKey: "AIzaSyBhzdo-dsCGJ1kJn2piQgyNVcvDNav4ir0",
+    authDomain: "proyectonumeros.firebaseapp.com",
+    projectId: "proyectonumeros",
+    storageBucket: "proyectonumeros.firebasestorage.app",
+    messagingSenderId: "77897130933",
+    appId: "1:77897130933:web:7e883bb0a071e6d90f6ffc",
+    measurementId: "G-V79QZVNVYG"
   };
 
   let db = null;
@@ -456,15 +457,12 @@
   }
 
   function iniciarFirebase() {
-    if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey === "TU_API_KEY") {
-      actualizarBadgeFirebase(false, "Firebase: Pendiente pegar claves");
-      return;
-    }
     try {
-      const app = initializeApp(FIREBASE_CONFIG);
+      const app = initializeApp(firebaseConfig);
+      try { getAnalytics(app); } catch (_) {}
       db = getFirestore(app);
       firebaseActivo = true;
-      actualizarBadgeFirebase(true, "Firebase: Conectado en tiempo real");
+      actualizarBadgeFirebase(true, "Firebase: proyectonumeros activo");
 
       onSnapshot(collection(db, COL_SORTEOS), (snap) => {
         const remotos = [];
@@ -475,7 +473,7 @@
         }
       }, (err) => {
         console.error(err);
-        actualizarBadgeFirebase(false, "Firebase: Error de permisos/red");
+        actualizarBadgeFirebase(false, "Firebase: Revisa reglas Firestore");
       });
 
       onSnapshot(collection(db, COL_CLIENTES), (snap) => {
@@ -489,7 +487,7 @@
       });
     } catch (e) {
       console.error(e);
-      actualizarBadgeFirebase(false, "Firebase: Error de inicialización");
+      actualizarBadgeFirebase(false, "Firebase: Error de conexión");
     }
   }
 
@@ -507,7 +505,7 @@
   }
 
   window.migrarLocalAFirebase = async function () {
-    if (!firebaseActivo) return alert("Primero pega tus credenciales reales en FIREBASE_CONFIG dentro del código.");
+    if (!firebaseActivo) return alert("Sin conexión activa a Firebase.");
     const batch = writeBatch(db);
     for (const s of historial) {
       batch.set(doc(db, COL_SORTEOS, `${s.fecha}_${s.turno}`), s);
@@ -516,7 +514,7 @@
       batch.set(doc(db, COL_CLIENTES, String(c.id)), c);
     }
     await batch.commit();
-    alert(`Sincronización completa: ${historial.length} sorteos y ${clientes.length} clientes subidos a Firebase.`);
+    alert(`Sincronización lista: ${historial.length} sorteos y ${clientes.length} clientes guardados en proyectonumeros.`);
   };
 
   window.cambiarTab = function (tab) {
@@ -594,7 +592,7 @@
         nuevos.forEach(r => batch.set(doc(db, COL_SORTEOS, `${r.fecha}_${r.turno}`), r));
         await batch.commit();
       }
-      alert(`Se procesaron ${nuevos.length} registros${firebaseActivo ? ' y se subieron a Firebase' : ''}.`);
+      alert(`Se procesaron ${nuevos.length} registros y se guardaron en Firebase.`);
     } else {
       alert('No se encontraron líneas con fecha y número de 4 cifras.');
     }
@@ -679,13 +677,22 @@
     `).join('') || '<p style="color:var(--warn)">Sin suficientes coincidencias; flexibiliza una regla.</p>';
   };
 
+  // PIRÁMIDE INVERTIDA: Si la suma >= 10, se suman sus dígitos hasta quedar de 1 cifra
+  function reducirSumaPiramide(a, b) {
+    let suma = a + b;
+    while (suma >= 10) {
+      suma = Math.floor(suma / 10) + (suma % 10);
+    }
+    return suma;
+  }
+
   function construirNivelesPiramide(semillaDigits) {
     const niveles = [semillaDigits.split('').map(Number)];
     while (niveles[niveles.length - 1].length > 1) {
       const actual = niveles[niveles.length - 1];
       const siguiente = [];
       for (let i = 0; i < actual.length - 1; i++) {
-        siguiente.push((actual[i] + actual[i + 1]) % 10);
+        siguiente.push(reducirSumaPiramide(actual[i], actual[i + 1]));
       }
       niveles.push(siguiente);
     }
@@ -696,7 +703,7 @@
     const modo = document.getElementById('modoPiramide').value;
     const fecha = document.getElementById('fechaPiramide').value;
     const sorteo = document.getElementById('ultimoSorteo').value.trim();
-    const [yyyy, mm, dd] = fecha ? fecha.split('-') : ['2026', '12', '28'];
+    const [yyyy, mm, dd] = fecha ? fecha.split('-') : ['2026', '12', '30'];
     let semilla = '';
     if (modo === 'fecha') semilla = `${dd}${mm}${yyyy}`;
     else if (modo === 'fecha_sorteo') semilla = `${dd}${mm}${esValido4(sorteo) ? sorteo : '0000'}`;
